@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luca Finance – Privatkonto 30707559</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[#F6F7F9] dark:bg-[#06080A] text-slate-900 dark:text-slate-100 min-h-screen transition-colors">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 shrink-0 bg-white dark:bg-[#0A0D10] border-r border-slate-200 dark:border-[#1B222A] flex flex-col justify-between p-4 sticky top-0 h-screen">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">L</div>
+          <div>
+            <div class="text-sm font-semibold leading-tight">Luca Finance</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Privat · 30707559</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1 text-xs font-medium">
+          <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-500/12 text-emerald-400 border border-emerald-500/25 text-left">Dashboard</button>
+          <button data-tab="import" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">PDF / CSV &amp; Buchungen</button>
+          <button data-tab="tax" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">Schulden &amp; Steuer 2026</button>
+          <button data-tab="etf" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">ETF-Simulator (10 J.)</button>
+        </nav>
+
+        <!-- Kontostruktur (NUR deine 4 eigenen Konten) -->
+        <div class="bg-slate-50 dark:bg-[#0F1318] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-3.5 space-y-2.5 text-xs">
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Deine Kontostruktur</div>
+          <div class="flex justify-between"><span class="text-slate-400">Privates Konto</span><span class="tabular font-medium">16,69 €</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Sparkonto</span><span class="tabular font-medium">Rücklagen</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">ETF-Sparplan</span><span class="tabular font-medium">300,00 €/M</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Trade Republic Karte</span><span class="tabular font-medium">200,00 €</span></div>
+        </div>
+
+        <!-- TR Alltagsbudget -->
+        <div class="bg-slate-50 dark:bg-[#0F1318] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-3.5 space-y-2 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-400 font-medium">TR-Karte Budget</span>
+            <span id="trPct" class="tabular text-emerald-400 font-semibold">0 %</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
+            <div id="trBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
+          </div>
+          <div class="text-[11px] text-slate-500 tabular"><span id="trSpent">0,00 €</span> von 200,00 €</div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-4 border-t border-slate-200 dark:border-[#1B222A]">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportBtn" class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D]">Export</button>
+          <label class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D] text-center cursor-pointer">
+            Import <input id="jsonImport" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <button id="themeBtn" class="w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D]">
+          <span>Design-Modus</span>
+          <span id="themeLabel" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-[#161C24] font-semibold">DARK</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 lg:p-8 space-y-6 max-w-[1440px]">
+
+      <!-- Tab: Dashboard -->
+      <div id="tab-dashboard" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Finanz-Überblick (Privat)</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nur deine Konten: Privates Konto · Sparkonto · ETF-Sparplan · Trade Republic Karte</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer transition">
+              📥 CSV importieren
+              <input id="csvInputTop" type="file" accept=".csv" class="hidden" />
+            </label>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] text-xs font-medium cursor-pointer hover:border-emerald-500/40">
+              📄 PDF einfügen
+              <input id="pdfInputTop" type="file" accept=".pdf,.csv" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- OBEN: Monats-Auswertung & Tipps (mit Monatsauswahl!) -->
+        <section class="bg-white dark:bg-[#0D1115] border border-emerald-500/25 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold mb-1.5">
+                Monats-Check &amp; Ausgaben-Coach
+              </div>
+              <h2 class="text-lg font-bold tracking-tight">Was habe ich in welchem Monat ausgegeben?</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Wähle einen Monat aus deinen importierten Buchungen – die App zeigt dir Ausgaben, Top-Kategorie &amp; worauf du achten solltest.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="monthSelect" class="text-xs text-slate-400">Monat:</label>
+              <select id="monthSelect" class="px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="all">Noch keine Daten importiert</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="monthInsightsGrid" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Einnahmen im Monat</div>
+              <div id="mIn" class="text-lg font-bold tabular text-emerald-400 mt-1">0,00 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Ausgaben im Monat</div>
+              <div id="mOut" class="text-lg font-bold tabular text-rose-400 mt-1">0,00 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Monats-Saldo</div>
+              <div id="mNet" class="text-lg font-bold tabular mt-1">0,00 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <div class="text-amber-300 font-semibold">Größter Block</div>
+              <div id="mTopCat" class="text-sm font-bold mt-1.5">—</div>
+            </div>
+          </div>
+
+          <div id="coachBox" class="p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] text-xs leading-relaxed text-slate-300">
+            Importiere oben deine CSV oder PDF (z. B. für November oder Dezember). Danach siehst du hier sofort, wofür das meiste Geld rausgegangen ist und wo du im nächsten Monat konkret nachbessern kannst.
+          </div>
+        </section>
+
+        <!-- OBEN: Grafik der Ausgaben (direkt unter dem Monats-Check!) -->
+        <section class="grid grid-cols-1 gap-5">
+          <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-bold">Deine Ausgaben-Grafik</h3>
+                <p id="chartSubtitle" class="text-xs text-slate-400">Monatliche Kostenverteilung (Privat – ohne Gemeinschaftskonto)</p>
+              </div>
+              <span id="chartBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-medium">Basis-Budget</span>
+            </div>
+            <div class="h-[360px]"><canvas id="costChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- 3 Hero KPIs (ohne Gemeinschaftskonto!) -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Einkommen / Monat</div>
+            <div id="kpiIncome" class="text-2xl font-bold tabular mt-2">2.484,00 €</div>
+            <div class="text-xs text-slate-500 mt-1">Gehalt + 55 € JobRad + Kindergeld</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Fixkosten + TR-Karte</div>
+            <div class="text-2xl font-bold tabular mt-2">1.884,80 €</div>
+            <div class="text-xs text-slate-500 mt-1">Inkl. 800 € Wohnen-Anteil &amp; 200 € TR-Karte</div>
+          </div>
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Monatl. Überschuss</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold tabular">24,1 %</span>
+            </div>
+            <div id="kpiSurplus" class="text-2xl font-bold tabular text-emerald-400 mt-2">599,20 €</div>
+            <div class="text-xs text-emerald-300/80 mt-1">300 € ETF-Sparplan · ~299 € Sparkonto</div>
+          </div>
+        </section>
+
+        <!-- Wallet Row (NUR deine 4 eigenen Konten!) -->
+        <section class="space-y-2.5">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Deine Konten (Wallet-Übersicht)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-gradient-to-br from-[#17212B] to-[#0E141B] border border-slate-700/50 p-5 text-white">
+              <div class="text-[11px] uppercase tracking-wider text-slate-300">Privates Konto</div>
+              <div class="text-2xl font-bold tabular mt-3">16,69 €</div>
+              <div class="text-[11px] text-slate-400 mt-1">Girokonto 30707559</div>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-5 text-white">
+              <div class="text-[11px] uppercase tracking-wider text-indigo-100">Sparkonto</div>
+              <div id="walletSavings" class="text-2xl font-bold tabular mt-3">+299,20 €</div>
+              <div class="text-[11px] text-indigo-100/80 mt-1">Rücklagen / Monat</div>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-100">ETF-Sparplan</div>
+              <div class="text-2xl font-bold tabular mt-3">300,00 €</div>
+              <div class="text-[11px] text-emerald-100/80 mt-1">Langfristiger Aufbau / Monat</div>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 p-5 text-white">
+              <div class="text-[11px] uppercase tracking-wider text-slate-300">Trade Republic Karte</div>
+              <div class="text-2xl font-bold tabular mt-3">200,00 €</div>
+              <div class="text-[11px] text-slate-400 mt-1">Alltag &amp; Cashback</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab: PDF / CSV & Buchungen -->
+      <div id="tab-import" class="hidden space-y-5">
+        <section class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-medium mb-2">
+                Lokal im Browser (PDF.js / CSV) · Kein Server-Upload
+              </div>
+              <h2 class="text-lg font-bold tracking-tight">PDF / CSV einfügen &amp; sofort übernehmen</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">HypoVereinsbank-Kontoauszüge (Privatkonto 30707559) lokal auslesen &amp; Transfers filtern.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] text-xs font-medium cursor-pointer hover:border-emerald-500/40">
+                CSV-Import öffnen
+                <input id="csvInput" type="file" accept=".csv" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <label id="dropZone" class="block border border-dashed border-slate-300 dark:border-[#28323E] hover:border-emerald-500/50 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/50 dark:bg-[#090C0F]">
+            <input id="pdfInput" type="file" accept=".pdf,.csv" class="hidden" />
+            <div class="text-xs font-semibold text-slate-200">Kontoauszug-PDF oder CSV hier ablegen oder klicken</div>
+            <div class="text-[11px] text-slate-500 mt-1">Erkennt Gehalt, Kindergeld, IU-Studium, Bank11, Versicherungen, freenet, Tanken, Bike &amp; interne Transfers</div>
+          </label>
+
+          <div id="parsedBox" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+                <span id="parsedSummary">0 Buchungen erkannt</span>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
+                <input id="hideTransfers" type="checkbox" checked class="rounded accent-emerald-500" /> Interne Transfers &amp; Stornos ausblenden
+              </label>
+            </div>
+            <div class="overflow-x-auto max-h-[420px] overflow-y-auto border border-slate-200 dark:border-[#1D252E] rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-[#12171D] text-slate-400 sticky top-0">
+                  <tr>
+                    <th class="px-4 py-2.5 font-medium">Datum</th>
+                    <th class="px-4 py-2.5 font-medium">Quelle</th>
+                    <th class="px-4 py-2.5 font-medium">Verwendungszweck</th>
+                    <th class="px-4 py-2.5 font-medium">Kategorie</th>
+                    <th class="px-4 py-2.5 font-medium text-right">Betrag</th>
+                  </tr>
+                </thead>
+                <tbody id="txBody" class="divide-y divide-slate-100 dark:divide-[#171D24]"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab: Tax & Debts (abhakbar & gespeichert in localStorage) -->
+      <div id="tab-tax" class="hidden space-y-5">
+        <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">Schulden &amp; Checkliste (abhakbar)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hake erledigte Punkte einfach ab – dein Stand wird automatisch lokal im Browser gespeichert.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold tabular">
+                <span id="debtDoneCount">0</span> / <span id="debtTotalCount">0</span> erledigt
+              </div>
+              <button id="resetDebtsBtn" class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#25303C] hover:bg-slate-100 dark:hover:bg-[#161C24] text-slate-400">Reset</button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
+            <div id="debtProgressBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
+          </div>
+
+          <!-- 1. Laufende Finanzierungen & Raten -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">1. Laufende Finanzierungen &amp; Raten (monatlich)</h3>
+            <div class="space-y-2 text-sm" id="debtListRunning">
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="bank11" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Bank11 Teilzahlung</div>
+                    <div class="text-xs text-slate-400">Monatliche Rate prüfen · Restschuld im Bank11-Portal abrufen</div>
+                  </div>
+                  <span class="tabular font-semibold text-amber-400 shrink-0">394,64 €/M</span>
+                </div>
+              </label>
+
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="consors" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Consors Finanz</div>
+                    <div class="text-xs text-slate-400">Aktiven Vertragsstatus &amp; Restschuld gegenprüfen (Gutschrift 117,45 € im Juni)</div>
+                  </div>
+                  <span class="tabular font-semibold text-amber-400 shrink-0">117,45 € / 227,45 €</span>
+                </div>
+              </label>
+
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="iu_tuition" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Studium (IU Internationale Hochschule)</div>
+                    <div class="text-xs text-slate-400">Laufende Studiengebühr · Puffer gegen Rücklastschriften halten</div>
+                  </div>
+                  <span class="tabular font-semibold text-sky-400 shrink-0">344,00 €/M</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Private Rückzahlung & Nachzahlungen -->
+          <div class="space-y-2.5 pt-2">
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">2. Private Rückzahlung &amp; offene Posten</h3>
+            <div class="space-y-2 text-sm">
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="freundin_2250" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Rückzahlung an Freundin</div>
+                    <div class="text-xs text-slate-400">Geplant über Steuererstattung 2026 (Finanzamt Nürnberg-Nord) + Sparkonto</div>
+                  </div>
+                  <span class="tabular font-semibold text-rose-400 shrink-0">2.250,00 €</span>
+                </div>
+              </label>
+
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="eon_nachzahlung" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Stromnachzahlung / E.ON prüfen</div>
+                    <div class="text-xs text-slate-400">Abschluss &amp; neuen Abschlag (105,00 €) im Portal abgleichen</div>
+                  </div>
+                  <span class="tabular font-semibold text-slate-300 shrink-0">656,18 €</span>
+                </div>
+              </label>
+
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="bussgelder" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Bußgelder / Verkehrsüberwachung 2026</div>
+                    <div class="text-xs text-slate-400">Prüfen, ob alle Bescheide (u. a. 88,50 €, 50 €, 30 €, 20 €, 10 €) bezahlt sind</div>
+                  </div>
+                  <span class="tabular font-semibold text-slate-300 shrink-0">Check</span>
+                </div>
+              </label>
+
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="ruecklastschrift" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <div class="debt-title font-semibold">Puffer auf Konto 30707559 einrichten</div>
+                    <div class="text-xs text-slate-400">Vermeidet 2,00 € Rücklastschrift-Gebühren vor Monatsende</div>
+                  </div>
+                  <span class="tabular font-semibold text-emerald-400 shrink-0">~400–500 €</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Steuer-Checkliste 2026 -->
+          <div class="space-y-2.5 pt-2">
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">3. Steuer-Checkliste 2026 (Finanzamt Nürnberg-Nord)</h3>
+            <div class="space-y-2 text-sm">
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="tax_iu" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="debt-title">IU-Studiengebühren 2026 sammeln (Sonderausgaben / Erststudium)</div>
+              </label>
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="tax_arbeitsmittel" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="debt-title">Arbeitsmittel, Laptop &amp; Homeoffice-Tage 2026 notieren</div>
+              </label>
+              <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
+                <input type="checkbox" data-id="tax_35a" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <div class="debt-title">Haushaltsnahe Dienstleistungen (§ 35a EStG) aus wbg- &amp; N-ERGIE-Abrechnung</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Eigene Schuld / Aufgabe hinzufügen -->
+          <div class="pt-3 border-t border-slate-200 dark:border-[#1E2630] space-y-2.5">
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Eigene Position hinzufügen</h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="customDebtTitle" type="text" placeholder="z. B. Restschuld Bank11 abfragen..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="customDebtAmount" type="text" placeholder="Betrag (optional, z. B. 150 €)" class="sm:w-48 px-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button id="addDebtBtn" class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition">Hinzufügen</button>
+            </div>
+            <div id="customDebtList" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: ETF Simulator -->
+      <div id="tab-etf" class="hidden bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">ETF-Simulator (10 Jahre)</h2>
+            <p class="text-xs text-slate-400">Sparrate 300 €/Monat · anpassbare Rendite</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <label>Rendite: <strong id="retVal" class="tabular">7 %</strong></label>
+            <input id="retSlider" type="range" min="3" max="11" step="0.5" value="7" class="accent-emerald-500" />
+          </div>
+        </div>
+        <div class="h-[400px]"><canvas id="etfChart"></canvas></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(n);
+    const monthNames = {
+      '01':'Januar','02':'Februar','03':'März','04':'April','05':'Mai','06':'Juni',
+      '07':'Juli','08':'August','09':'September','10':'Oktober','11':'November','12':'Dezember'
+    };
+
+    // Theme
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      themeLabel.textContent = document.documentElement.classList.contains('dark') ? 'DARK' : 'LIGHT';
+    });
+
+    // Navigation
+    const tabs = ['dashboard', 'import', 'tax', 'etf'];
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(t => document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== target));
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left ' + (
+            b.dataset.tab === target
+              ? 'bg-emerald-500/12 text-emerald-400 border border-emerald-500/25'
+              : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D]'
+          );
+        });
+      });
+    });
+
+    // Cost Chart (dynamisch aktualisierbar)
+    let costChart;
+    function renderCostChart(labels, values, colors, subtitle, badge) {
+      if (costChart) costChart.destroy();
+      document.getElementById('chartSubtitle').textContent = subtitle;
+      document.getElementById('chartBadge').textContent = badge;
+      costChart = new Chart(document.getElementById('costChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels,
+          datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '60%',
+          plugins: { legend: { position: 'right', labels: { boxWidth: 16, padding: 14, font: { size: 13 } } } }
+        }
+      });
+    }
+
+    // Default Chart
+    renderCostChart(
+      ['Wohnen-Anteil (800 €)', 'Auto (394 €)', 'Studium IU (344 €)', 'Versicherungen (125,37 €)', 'TR-Karte (200 €)', 'Mobilfunk & Abos (21,43 €)'],
+      [800, 394, 344, 125.37, 200, 21.43],
+      ['#10b981', '#6366f1', '#0ea5e9', '#f59e0b', '#8b5cf6', '#64748b'],
+      'Monatliche Basis-Kostenverteilung (Privat)',
+      'Basis-Budget'
+    );
+
+    // ETF Simulator Chart
+    let etfChart;
+    function renderEtf() {
+      const r = parseFloat(document.getElementById('retSlider').value) / 100;
+      document.getElementById('retVal').textContent = (r * 100).toFixed(1).replace('.', ',') + ' %';
+      const labels = [], values = [], invested = [];
+      let val = 0, inv = 0;
+      for (let y = 1; y <= 10; y++) {
+        for (let m = 0; m < 12; m++) { val = (val + 300) * (1 + r / 12); inv += 300; }
+        labels.push('Jahr ' + y); values.push(Math.round(val)); invested.push(inv);
+      }
+      if (etfChart) etfChart.destroy();
+      etfChart = new Chart(document.getElementById('etfChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Depotwert (€)', data: values, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.3 },
+            { label: 'Einzahlungen (€)', data: invested, borderColor: '#94a3b8', borderDash: [5,5], tension: 0.2 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+    document.getElementById('retSlider').addEventListener('input', renderEtf);
+    renderEtf();
+
+    // Local PDF / CSV Import + Monats-Coach
+    let parsedTx = JSON.parse(localStorage.getItem('luca_privat_app_tx') || '[]');
+
+    function getMonthKey(dateStr) {
+      const m = String(dateStr || '').match(/(\d{2})\.(\d{2})\.(\d{4})/);
+      return m ? `${m[3]}-${m[2]}` : 'Unbekannt';
+    }
+
+    function formatMonthLabel(key) {
+      if (key === 'all') return 'Alle Monate (Gesamt)';
+      const [y, m] = key.split('-');
+      return `${monthNames[m] || m} ${y}`;
+    }
+
+    function classify(text, amt) {
+      const z = text.toUpperCase();
+      if (z.includes('46996887') || z.includes('MIETE') || z.includes('SPIRT RAD AM RING')) return { cat: 'Wohnen-Anteil', isTransfer: true };
+      if (z.includes('LU593442040004034736') || z.includes('MASTERCARD')) return { cat: 'Transfer (Kreditkarte)', isTransfer: true };
+      if (z.includes('DE73762200730042148504') || z.includes('DE20100123452126583811') || z.includes('KONTOÜBERTRAG')) return { cat: 'Transfer (Eigenkonto)', isTransfer: true };
+      if (z.includes('PAYPAL') && z.includes('INSTANT TRANSFER')) return { cat: 'Transfer (PayPal)', isTransfer: true };
+      if (z.includes('LASTSCHRIFT-RÜCKGABE') || z.includes('STORNO')) return { cat: 'Storno/Rückgabe', isTransfer: true };
+      if (amt > 0 && (z.includes('GEHALTSGUTSCHRIFT') || z.includes('FAHRRAD XXL'))) return { cat: 'Gehalt', isTransfer: false };
+      if (amt > 0 && z.includes('KINDERGELD')) return { cat: 'Kindergeld', isTransfer: false };
+      if (z.includes('IU INTERNATIONALE')) return { cat: 'Studium (IU)', isTransfer: false };
+      if (z.includes('BANK11') || z.includes('CONSORS')) return { cat: 'Kredite', isTransfer: false };
+      if (z.includes('ALLIANZ') || z.includes('DEBEKA') || z.includes('GETSAFE')) return { cat: 'Versicherungen', isTransfer: false };
+      if (z.includes('FREENET')) return { cat: 'Mobilfunk', isTransfer: false };
+      if (z.includes('TRADE REPUBLIC')) return { cat: 'Trade Republic', isTransfer: false };
+      if (z.includes('AVIA') || z.includes('ESSO') || z.includes('JET-') || z.includes('SHELL') || z.includes('AGIP') || z.includes('HEM ') || z.includes('REIFEN')) return { cat: 'Auto & Tanken', isTransfer: false };
+      if (z.includes('BIKE') || z.includes('STRAVA') || z.includes('RYZON') || z.includes('FAHRRAD XXL') || z.includes('ROSE BIKES') || z.includes('DATASPORT')) return { cat: 'Bike & Sport', isTransfer: false };
+      if (z.includes('AMAZON') || z.includes('PAYPAL') || z.includes('APPLE.COM') || z.includes('STEAM') || z.includes('UPPBEAT')) return { cat: 'Online & Abos', isTransfer: false };
+      if (z.includes('ALDI') || z.includes('REWE') || z.includes('LIDL') || z.includes('BECK') || z.includes('LIEFERANDO') || z.includes('WOLT')) return { cat: 'Alltag & Essen', isTransfer: false };
+      if (z.includes('ENTGELT')) return { cat: 'Bankgebühren', isTransfer: false };
+      return { cat: amt >= 0 ? 'Einnahme' : 'Sonstiges', isTransfer: false };
+    }
+
+    function updateMonthSelect() {
+      const sel = document.getElementById('monthSelect');
+      const months = [...new Set(parsedTx.map(t => getMonthKey(t.date)).filter(k => k !== 'Unbekannt'))].sort().reverse();
+      if (!months.length) {
+        sel.innerHTML = '<option value="all">Noch keine Daten importiert</option>';
+        return;
+      }
+      const prev = sel.value;
+      sel.innerHTML = months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('') + '<option value="all">Alle Monate (Gesamt)</option>';
+      sel.value = months.includes(prev) ? prev : months[0];
+    }
+
+    function updateMonthInsights() {
+      if (!parsedTx.length) return;
+      const selMonth = document.getElementById('monthSelect').value;
+      const hide = document.getElementById('hideTransfers').checked;
+      const subset = parsedTx.filter(t => {
+        if (hide && t.isTransfer) return false;
+        if (selMonth !== 'all' && getMonthKey(t.date) !== selMonth) return false;
+        return true;
+      });
+
+      let mIn = 0, mOut = 0;
+      const catMap = {};
+      subset.forEach(t => {
+        if (t.amount >= 0) mIn += t.amount;
+        else {
+          mOut += Math.abs(t.amount);
+          catMap[t.cat] = (catMap[t.cat] || 0) + Math.abs(t.amount);
+        }
+      });
+
+      const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      const top = entries[0];
+
+      document.getElementById('mIn').textContent = fmt(mIn);
+      document.getElementById('mOut').textContent = fmt(mOut);
+      document.getElementById('mNet').textContent = fmt(mIn - mOut);
+      document.getElementById('mNet').className = 'text-lg font-bold tabular mt-1 ' + ((mIn - mOut) >= 0 ? 'text-emerald-400' : 'text-rose-400');
+      document.getElementById('mTopCat').textContent = top ? `${top[0]} (${fmt(top[1])})` : '—';
+
+      // Coach-Hinweis erstellen
+      const label = formatMonthLabel(selMonth);
+      let advice = `Im <strong>${label}</strong> hast du insgesamt <strong>${fmt(mOut)}</strong> ausgegeben (Einnahmen: <strong>${fmt(mIn)}</strong>). `;
+      if (top) {
+        advice += `Dein größter Block war <strong>${top[0]}</strong> mit <strong>${fmt(top[1])}</strong>. `;
+      }
+      if ((catMap['Bankgebühren'] || 0) > 0) {
+        advice += `Achtung: Es fielen <strong>${fmt(catMap['Bankgebühren'])}</strong> Bankgebühren/Rücklastschriften an – halte vor Monatsende etwas mehr Puffer auf dem Girokonto. `;
+      } else if ((catMap['Online & Abos'] || 0) > 250) {
+        advice += `Tipp für nächsten Monat: Prüfe deine <strong>Online- &amp; Abo-Ausgaben (${fmt(catMap['Online & Abos'])})</strong> – hier steckt oft das größte Sparpotenzial.`;
+      } else if ((mIn - mOut) < 0) {
+        advice += `Tipp: Der Monat liegt aktuell im Minus (${fmt(mIn - mOut)}). Prüfe, ob ein Gehaltseingang noch aussteht oder Sonderkäufe angefallen sind.`;
+      } else {
+        advice += `Guter Kurs – der Monat ist positiv (${fmt(mIn - mOut)}).`;
+      }
+      document.getElementById('coachBox').innerHTML = advice;
+
+      // Grafik oben auf den ausgewählten Monat aktualisieren
+      if (entries.length) {
+        const palette = ['#10b981', '#6366f1', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#f43f5e', '#64748b'];
+        renderCostChart(
+          entries.map(e => `${e[0]} (${fmt(e[1])})`),
+          entries.map(e => Number(e[1].toFixed(2))),
+          entries.map((_, i) => palette[i % palette.length]),
+          `Echte Ausgaben aus deinen Buchungen · ${label}`,
+          label
+        );
+      }
+    }
+
+    function renderTx() {
+      if (!parsedTx.length) return;
+      document.getElementById('parsedBox').classList.remove('hidden');
+      const hide = document.getElementById('hideTransfers').checked;
+      const visible = parsedTx.filter(t => !(hide && t.isTransfer));
+      document.getElementById('parsedSummary').textContent = `${parsedTx.length} Buchungen erkannt · ${visible.length} sichtbar`;
+
+      let trTotal = 0;
+      parsedTx.forEach(t => { if (t.cat === 'Trade Republic' && t.amount < 0) trTotal += Math.abs(t.amount); });
+      const pct = Math.min(100, Math.round((trTotal / 200) * 100));
+      document.getElementById('trSpent').textContent = fmt(trTotal);
+      document.getElementById('trPct').textContent = pct + ' %';
+      document.getElementById('trBar').style.width = pct + '%';
+
+      document.getElementById('txBody').innerHTML = visible.slice(0, 250).map(t => `
+        <tr>
+          <td class="px-4 py-2 tabular text-slate-400 whitespace-nowrap">${t.date}</td>
+          <td class="px-4 py-2 text-slate-400 whitespace-nowrap">${t.source}</td>
+          <td class="px-4 py-2 max-w-[420px] truncate" title="${t.text.replace(/"/g, '&quot;')}">${t.text}</td>
+          <td class="px-4 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200">${t.cat}</span></td>
+          <td class="px-4 py-2 text-right tabular font-semibold whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-slate-100'}">${fmt(t.amount)}</td>
+        </tr>
+      `).join('');
+
+      updateMonthSelect();
+      updateMonthInsights();
+    }
+
+    document.getElementById('hideTransfers').addEventListener('change', renderTx);
+    document.getElementById('monthSelect').addEventListener('change', updateMonthInsights);
+
+    function handleCsvFile(file) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const buf = ev.target.result;
+        const view = new Uint8Array(buf);
+        let text = '';
+        if (view[0] === 0xFF && view[1] === 0xFE) text = new TextDecoder('utf-16le').decode(buf);
+        else if (view[0] === 0xFE && view[1] === 0xFF) text = new TextDecoder('utf-16be').decode(buf);
+        else if (view.length > 3 && view[1] === 0x00 && view[3] === 0x00) text = new TextDecoder('utf-16le').decode(buf);
+        else {
+          text = new TextDecoder('utf-8').decode(buf);
+          if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
+        }
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        const items = [];
+        for (let i = 1; i < lines.length; i++) {
+          const c = lines[i].split(';');
+          if (c.length < 5) continue;
+          const date = (c[1] || '').trim();
+          const zweck = (c[3] || '').replace(/\s+/g, ' ').trim();
+          const amount = parseFloat((c[4] || '0').trim().replace(/\./g, '').replace(',', '.'));
+          if (isNaN(amount)) continue;
+          const cl = classify(zweck, amount);
+          items.push({ date, source: 'CSV', text: zweck, amount, cat: cl.cat, isTransfer: cl.isTransfer });
+        }
+        parsedTx = items;
+        localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx));
+        renderTx();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function handlePdfFile(file) {
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const items = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const line = content.items.map(i => i.str).join(' ');
+        const matches = [...line.matchAll(/(\d{2}\.\d{2}\.\d{4})\s+(.+?)\s+(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*EUR/g)];
+        matches.forEach(m => {
+          const amount = parseFloat(m[3].replace(/\./g, '').replace(',', '.'));
+          const text = m[2].replace(/\s+/g, ' ').trim();
+          const cl = classify(text, amount);
+          items.push({ date: m[1], source: `PDF S.${p}`, text, amount, cat: cl.cat, isTransfer: cl.isTransfer });
+        });
+      }
+      if (items.length) {
+        parsedTx = items;
+        localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx));
+        renderTx();
+      }
+    }
+
+    ['csvInput', 'csvInputTop'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', e => { if (e.target.files[0]) { handleCsvFile(e.target.files[0]); e.target.value = ''; } });
+    });
+    ['pdfInput', 'pdfInputTop'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        if (f.name.toLowerCase().endsWith('.csv')) handleCsvFile(f);
+        else handlePdfFile(f);
+        e.target.value = '';
+      });
+    });
+
+    const dz = document.getElementById('dropZone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-emerald-500'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-emerald-500'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('border-emerald-500');
+      const f = e.dataTransfer.files[0];
+      if (!f) return;
+      if (f.name.toLowerCase().endsWith('.csv')) handleCsvFile(f);
+      else handlePdfFile(f);
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ konto: '30707559', transactions: parsedTx }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'privat_30707559_backup.json';
+      a.click();
+    });
+
+    document.getElementById('jsonImport').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const data = JSON.parse(ev.target.result);
+        if (Array.isArray(data.transactions)) {
+          parsedTx = data.transactions;
+          localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx));
+          renderTx();
+        }
+      };
+      r.readAsText(f);
+    });
+
+    
+    // Schulden & Steuer Checkliste (localStorage)
+    let debtState = JSON.parse(localStorage.getItem('luca_debt_state') || '{}');
+    let customDebts = JSON.parse(localStorage.getItem('luca_custom_debts') || '[]');
+
+    function renderCustomDebts() {
+      const box = document.getElementById('customDebtList');
+      if (!box) return;
+      box.innerHTML = customDebts.map((item, idx) => `
+        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+          <input type="checkbox" data-id="${item.id}" class="debt-cb w-4 h-4 rounded accent-emerald-500 shrink-0" ${debtState[item.id] ? 'checked' : ''} />
+          <div class="flex-1 flex items-center justify-between gap-2">
+            <span class="debt-title ${debtState[item.id] ? 'line-through text-slate-500' : ''}">${item.title}</span>
+            ${item.amount ? `<span class="tabular text-xs font-semibold text-amber-400">${item.amount}</span>` : ''}
+          </div>
+          <button type="button" data-del="${idx}" class="text-xs text-rose-400 hover:text-rose-300 px-2">✕</button>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.dataset.del, 10);
+          const id = customDebts[i].id;
+          delete debtState[id];
+          customDebts.splice(i, 1);
+          localStorage.setItem('luca_custom_debts', JSON.stringify(customDebts));
+          localStorage.setItem('luca_debt_state', JSON.stringify(debtState));
+          renderCustomDebts();
+          syncDebtCheckboxes();
+        });
+      });
+    }
+
+    function syncDebtCheckboxes() {
+      const cbs = document.querySelectorAll('.debt-cb');
+      let done = 0;
+      cbs.forEach(cb => {
+        const id = cb.dataset.id;
+        cb.checked = !!debtState[id];
+        if (cb.checked) done++;
+        const title = cb.closest('label, div')?.querySelector('.debt-title');
+        if (title) {
+          title.classList.toggle('line-through', cb.checked);
+          title.classList.toggle('text-slate-500', cb.checked);
+        }
+        cb.onchange = () => {
+          debtState[id] = cb.checked;
+          localStorage.setItem('luca_debt_state', JSON.stringify(debtState));
+          syncDebtCheckboxes();
+        };
+      });
+      const total = cbs.length;
+      const doneEl = document.getElementById('debtDoneCount');
+      const totalEl = document.getElementById('debtTotalCount');
+      const barEl = document.getElementById('debtProgressBar');
+      if (doneEl) doneEl.textContent = done;
+      if (totalEl) totalEl.textContent = total;
+      if (barEl) barEl.style.width = total ? Math.round((done / total) * 100) + '%' : '0%';
+    }
+
+    document.getElementById('addDebtBtn')?.addEventListener('click', () => {
+      const tEl = document.getElementById('customDebtTitle');
+      const aEl = document.getElementById('customDebtAmount');
+      const title = tEl.value.trim();
+      if (!title) return;
+      customDebts.push({ id: 'custom_' + Date.now(), title, amount: aEl.value.trim() });
+      localStorage.setItem('luca_custom_debts', JSON.stringify(customDebts));
+      tEl.value = '';
+      aEl.value = '';
+      renderCustomDebts();
+      syncDebtCheckboxes();
+    });
+
+    document.getElementById('resetDebtsBtn')?.addEventListener('click', () => {
+      debtState = {};
+      localStorage.setItem('luca_debt_state', JSON.stringify(debtState));
+      syncDebtCheckboxes();
+    });
+
+    renderCustomDebts();
+    syncDebtCheckboxes();
+
+    
+    // Optionales config.json laden (für GitHub Pages / laufende Anpassungen ohne Code-Umbau)
+    async function loadExternalConfig() {
+      try {
+        const res = await fetch('./config.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        if (cfg.budget) {
+          const inc = Number(cfg.budget.monthlyIncome);
+          const fix = Number(cfg.budget.monthlyFixed);
+          if (!isNaN(inc)) document.getElementById('kpiIncome').textContent = fmt(inc);
+          if (!isNaN(inc) && !isNaN(fix)) {
+            const sur = inc - fix;
+            document.getElementById('kpiSurplus').textContent = fmt(sur);
+            const etfM = Number(cfg.balances?.etfMonthly ?? 300);
+            document.getElementById('walletSavings').textContent = (sur - etfM >= 0 ? '+' : '') + fmt(sur - etfM);
+          }
+          if (Array.isArray(cfg.budget.defaultChart) && !parsedTx.length) {
+            renderCostChart(
+              cfg.budget.defaultChart.map(c => c.label),
+              cfg.budget.defaultChart.map(c => c.value),
+              cfg.budget.defaultChart.map(c => c.color),
+              'Monatliche Basis-Kostenverteilung (aus config.json)',
+              'Basis-Budget'
+            );
+          }
+        }
+      } catch (e) {
+        // Lokal über file:// greift automatisch der eingebaute Standardwert
+      }
+    }
+    loadExternalConfig();
+
+    if (parsedTx.length) renderTx();
+  </script>
+</body>
+</html>

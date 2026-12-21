@@ -1,0 +1,49 @@
+{
+  "appTitle": "Luca Finance",
+  "accountLabel": "Privat · 30707559",
+  "accountNumber": "30707559",
+  "balances": {
+    "giro": 16.69,
+    "trCardBudget": 200.0,
+    "etfMonthly": 300.0
+  },
+  "budget": {
+    "monthlyIncome": 2484.0,
+    "monthlyIncomeSub": "Gehalt + 55 € JobRad + Kindergeld",
+    "monthlyFixed": 1884.8,
+    "monthlyFixedSub": "Inkl. 800 € Wohnen-Anteil & 200 € TR-Karte",
+    "defaultChart": [
+      {
+        "label": "Wohnen-Anteil (800 €)",
+        "value": 800.0,
+        "color": "#10b981"
+      },
+      {
+        "label": "Auto (394 €)",
+        "value": 394.0,
+        "color": "#6366f1"
+      },
+      {
+        "label": "Studium IU (344 €)",
+        "value": 344.0,
+        "color": "#0ea5e9"
+      },
+      {
+        "label": "Versicherungen (125,37 €)",
+        "value": 125.37,
+        "color": "#f59e0b"
+      },
+      {
+        "label": "TR-Karte (200 €)",
+        "value": 200.0,
+        "color": "#8b5cf6"
+      },
+      {
+        "label": "Mobilfunk & Abos (21,43 €)",
+        "value": 21.43,
+        "color": "#64748b"
+      }
+    ]
+  },
+  "version": "1.0"
+}
