@@ -41,8 +41,8 @@
 
         <nav class="space-y-1 text-xs font-medium">
           <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-500/12 text-emerald-400 border border-emerald-500/25 text-left">Dashboard</button>
-          <button data-tab="import" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">PDF / CSV &amp; Buchungen</button>
-          <button data-tab="tax" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">Schulden &amp; Steuer 2026</button>
+          <button data-tab="import" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">PDF / CSV & Buchungen</button>
+          <button data-tab="tax" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">Schulden & Steuer 2026</button>
           <button data-tab="etf" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">ETF-Simulator (10 J.)</button>
         </nav>
 
@@ -104,15 +104,15 @@
           </div>
         </div>
 
-        <!-- OBEN: Monats-Auswertung & Tipps (mit Monatsauswahl!) -->
+        <!-- OBEN: Monats-Auswertung & Tipps -->
         <section class="bg-white dark:bg-[#0D1115] border border-emerald-500/25 rounded-2xl p-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold mb-1.5">
-                Monats-Check &amp; Ausgaben-Coach
+                Monats-Check & Ausgaben-Coach
               </div>
               <h2 class="text-lg font-bold tracking-tight">Was habe ich in welchem Monat ausgegeben?</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Wähle einen Monat aus deinen importierten Buchungen – die App zeigt dir Ausgaben, Top-Kategorie &amp; worauf du achten solltest.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Wähle einen Monat aus deinen importierten Buchungen – die App zeigt dir Ausgaben, Top-Kategorie & worauf du achten solltest.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="monthSelect" class="text-xs text-slate-400">Monat:</label>
@@ -146,7 +146,7 @@
           </div>
         </section>
 
-        <!-- OBEN: Grafik der Ausgaben (direkt unter dem Monats-Check!) -->
+        <!-- OBEN: Grafik der Ausgaben -->
         <section class="grid grid-cols-1 gap-5">
           <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -160,17 +160,22 @@
           </div>
         </section>
 
-        <!-- 3 Hero KPIs (ohne Gemeinschaftskonto!) -->
-        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- 4 Hero KPIs (inkl. Verfügbare Gesamtsumme) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Kontostand (Giro)</div>
+            <div id="kpiBalance" class="text-2xl font-bold tabular mt-2">16,69 €</div>
+            <div class="text-xs text-slate-500 mt-1">Konto 30707559 · live aus CSV/PDF</div>
+          </div>
+          <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-5">
+            <div class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Verfügbare Gesamtsumme</div>
+            <div id="kpiAvailableTotal" class="text-2xl font-bold tabular text-sky-300 mt-2">515,89 €</div>
+            <div id="kpiAvailableSub" class="text-xs text-sky-200/80 mt-1">Giro + Sparkonto-Rücklage + TR Cash</div>
+          </div>
           <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5">
             <div class="text-[11px] uppercase tracking-wider text-slate-400">Einkommen / Monat</div>
             <div id="kpiIncome" class="text-2xl font-bold tabular mt-2">2.484,00 €</div>
             <div class="text-xs text-slate-500 mt-1">Gehalt + 55 € JobRad + Kindergeld</div>
-          </div>
-          <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-5">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400">Fixkosten + TR-Karte</div>
-            <div class="text-2xl font-bold tabular mt-2">1.884,80 €</div>
-            <div class="text-xs text-slate-500 mt-1">Inkl. 800 € Wohnen-Anteil &amp; 200 € TR-Karte</div>
           </div>
           <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5">
             <div class="flex items-center justify-between">
@@ -179,6 +184,43 @@
             </div>
             <div id="kpiSurplus" class="text-2xl font-bold tabular text-emerald-400 mt-2">599,20 €</div>
             <div class="text-xs text-emerald-300/80 mt-1">300 € ETF-Sparplan · ~299 € Sparkonto</div>
+          </div>
+        </section>
+
+        <!-- Prognose für den folgenden Monat -->
+        <section class="bg-white dark:bg-[#0D1115] border border-sky-500/25 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-semibold mb-1.5">
+                Prognose Folgemonat
+              </div>
+              <h2 id="forecastTitle" class="text-lg font-bold tracking-tight">Prognose für den nächsten Monat</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Basierend auf deinem Basis-Budget und deinen bisherigen Buchungen (ohne ETF-Depotwert als Cash).</p>
+            </div>
+            <div class="text-xs text-slate-400 tabular" id="forecastPufferBadge">Überschuss: +599,20 €</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Erwartete Einnahmen</div>
+              <div id="fcIncome" class="text-lg font-bold tabular text-emerald-400 mt-1">2.484,00 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Erwartete Fixkosten + TR</div>
+              <div id="fcFixed" class="text-lg font-bold tabular text-rose-400 mt-1">1.884,80 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630]">
+              <div class="text-slate-400">Geplanter ETF-Sparplan</div>
+              <div id="fcEtf" class="text-lg font-bold tabular text-sky-400 mt-1">300,00 €</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <div class="text-emerald-300 font-semibold">Prognostizierter Endstand</div>
+              <div id="fcEndBalance" class="text-lg font-bold tabular text-emerald-300 mt-1">815,09 €</div>
+            </div>
+          </div>
+
+          <div id="forecastNote" class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] text-xs text-slate-300">
+            Verfügbar (515,89 €) + Einnahmen (2.484,00 €) − Fixkosten/TR (1.884,80 €) − ETF (300,00 €) = <strong>815,09 €</strong> rechnerischer Endstand (vor Sonderkäufen).
           </div>
         </section>
 
@@ -204,7 +246,7 @@
             <div class="rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 p-5 text-white">
               <div class="text-[11px] uppercase tracking-wider text-slate-300">Trade Republic Karte</div>
               <div class="text-2xl font-bold tabular mt-3">200,00 €</div>
-              <div class="text-[11px] text-slate-400 mt-1">Alltag &amp; Cashback</div>
+              <div class="text-[11px] text-slate-400 mt-1">Alltag & Cashback</div>
             </div>
           </div>
         </section>
@@ -218,8 +260,8 @@
               <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-medium mb-2">
                 Lokal im Browser (PDF.js / CSV) · Kein Server-Upload
               </div>
-              <h2 class="text-lg font-bold tracking-tight">PDF / CSV einfügen &amp; sofort übernehmen</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">HypoVereinsbank-Kontoauszüge (Privatkonto 30707559) lokal auslesen &amp; Transfers filtern.</p>
+              <h2 class="text-lg font-bold tracking-tight">PDF / CSV einfügen & sofort übernehmen</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">HypoVereinsbank-Kontoauszüge (Privatkonto 30707559) lokal auslesen & Transfers filtern.</p>
             </div>
             <div class="flex items-center gap-2">
               <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#161C24] border border-slate-200 dark:border-[#25303C] text-xs font-medium cursor-pointer hover:border-emerald-500/40">
@@ -232,7 +274,7 @@
           <label id="dropZone" class="block border border-dashed border-slate-300 dark:border-[#28323E] hover:border-emerald-500/50 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/50 dark:bg-[#090C0F]">
             <input id="pdfInput" type="file" accept=".pdf,.csv" class="hidden" />
             <div class="text-xs font-semibold text-slate-200">Kontoauszug-PDF oder CSV hier ablegen oder klicken</div>
-            <div class="text-[11px] text-slate-500 mt-1">Erkennt Gehalt, Kindergeld, IU-Studium, Bank11, Versicherungen, freenet, Tanken, Bike &amp; interne Transfers</div>
+            <div class="text-[11px] text-slate-500 mt-1">Erkennt Gehalt, Kindergeld, IU-Studium, Bank11, Versicherungen, freenet, Tanken, Bike & interne Transfers</div>
           </label>
 
           <div id="parsedBox" class="hidden space-y-3">
@@ -241,7 +283,7 @@
                 <span id="parsedSummary">0 Buchungen erkannt</span>
               </div>
               <label class="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-                <input id="hideTransfers" type="checkbox" checked class="rounded accent-emerald-500" /> Interne Transfers &amp; Stornos ausblenden
+                <input id="hideTransfers" type="checkbox" checked class="rounded accent-emerald-500" /> Interne Transfers & Stornos ausblenden
               </label>
             </div>
             <div class="overflow-x-auto max-h-[420px] overflow-y-auto border border-slate-200 dark:border-[#1D252E] rounded-xl">
@@ -267,7 +309,7 @@
         <div class="bg-white dark:bg-[#0D1115] border border-slate-200 dark:border-[#1D252E] rounded-2xl p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-bold tracking-tight">Schulden &amp; Checkliste (abhakbar)</h2>
+              <h2 class="text-xl font-bold tracking-tight">Schulden & Checkliste (abhakbar)</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hake erledigte Punkte einfach ab – dein Stand wird automatisch lokal im Browser gespeichert.</p>
             </div>
             <div class="flex items-center gap-3">
@@ -278,14 +320,12 @@
             </div>
           </div>
 
-          <!-- Progress Bar -->
           <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
             <div id="debtProgressBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
           </div>
 
-          <!-- 1. Laufende Finanzierungen & Raten -->
           <div class="space-y-2.5">
-            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">1. Laufende Finanzierungen &amp; Raten (monatlich)</h3>
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">1. Laufende Finanzierungen & Raten (monatlich)</h3>
             <div class="space-y-2 text-sm" id="debtListRunning">
               <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
                 <input type="checkbox" data-id="bank11" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
@@ -303,7 +343,7 @@
                 <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
                     <div class="debt-title font-semibold">Consors Finanz</div>
-                    <div class="text-xs text-slate-400">Aktiven Vertragsstatus &amp; Restschuld gegenprüfen (Gutschrift 117,45 € im Juni)</div>
+                    <div class="text-xs text-slate-400">Aktiven Vertragsstatus & Restschuld gegenprüfen (Gutschrift 117,45 € im Juni)</div>
                   </div>
                   <span class="tabular font-semibold text-amber-400 shrink-0">117,45 € / 227,45 €</span>
                 </div>
@@ -322,9 +362,8 @@
             </div>
           </div>
 
-          <!-- 2. Private Rückzahlung & Nachzahlungen -->
           <div class="space-y-2.5 pt-2">
-            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">2. Private Rückzahlung &amp; offene Posten</h3>
+            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">2. Private Rückzahlung & offene Posten</h3>
             <div class="space-y-2 text-sm">
               <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
                 <input type="checkbox" data-id="freundin_2250" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
@@ -342,7 +381,7 @@
                 <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
                     <div class="debt-title font-semibold">Stromnachzahlung / E.ON prüfen</div>
-                    <div class="text-xs text-slate-400">Abschluss &amp; neuen Abschlag (105,00 €) im Portal abgleichen</div>
+                    <div class="text-xs text-slate-400">Abschluss & neuen Abschlag (105,00 €) im Portal abgleichen</div>
                   </div>
                   <span class="tabular font-semibold text-slate-300 shrink-0">656,18 €</span>
                 </div>
@@ -372,7 +411,6 @@
             </div>
           </div>
 
-          <!-- 3. Steuer-Checkliste 2026 -->
           <div class="space-y-2.5 pt-2">
             <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">3. Steuer-Checkliste 2026 (Finanzamt Nürnberg-Nord)</h3>
             <div class="space-y-2 text-sm">
@@ -382,16 +420,15 @@
               </label>
               <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
                 <input type="checkbox" data-id="tax_arbeitsmittel" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
-                <div class="debt-title">Arbeitsmittel, Laptop &amp; Homeoffice-Tage 2026 notieren</div>
+                <div class="debt-title">Arbeitsmittel, Laptop & Homeoffice-Tage 2026 notieren</div>
               </label>
               <label class="debt-item flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#12171D] border border-slate-200 dark:border-[#1E2630] cursor-pointer hover:border-emerald-500/40 transition">
                 <input type="checkbox" data-id="tax_35a" class="debt-cb mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
-                <div class="debt-title">Haushaltsnahe Dienstleistungen (§ 35a EStG) aus wbg- &amp; N-ERGIE-Abrechnung</div>
+                <div class="debt-title">Haushaltsnahe Dienstleistungen (§ 35a EStG) aus wbg- & N-ERGIE-Abrechnung</div>
               </label>
             </div>
           </div>
 
-          <!-- Eigene Schuld / Aufgabe hinzufügen -->
           <div class="pt-3 border-t border-slate-200 dark:border-[#1E2630] space-y-2.5">
             <h3 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Eigene Position hinzufügen</h3>
             <div class="flex flex-col sm:flex-row gap-2">
@@ -429,7 +466,6 @@
       '07':'Juli','08':'August','09':'September','10':'Oktober','11':'November','12':'Dezember'
     };
 
-    // Theme
     const themeBtn = document.getElementById('themeBtn');
     const themeLabel = document.getElementById('themeLabel');
     themeBtn.addEventListener('click', () => {
@@ -437,7 +473,6 @@
       themeLabel.textContent = document.documentElement.classList.contains('dark') ? 'DARK' : 'LIGHT';
     });
 
-    // Navigation
     const tabs = ['dashboard', 'import', 'tax', 'etf'];
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -453,7 +488,6 @@
       });
     });
 
-    // Cost Chart (dynamisch aktualisierbar)
     let costChart;
     function renderCostChart(labels, values, colors, subtitle, badge) {
       if (costChart) costChart.destroy();
@@ -461,10 +495,7 @@
       document.getElementById('chartBadge').textContent = badge;
       costChart = new Chart(document.getElementById('costChart').getContext('2d'), {
         type: 'doughnut',
-        data: {
-          labels,
-          datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }]
-        },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }] },
         options: {
           responsive: true,
           maintainAspectRatio: false,
@@ -474,7 +505,6 @@
       });
     }
 
-    // Default Chart
     renderCostChart(
       ['Wohnen-Anteil (800 €)', 'Auto (394 €)', 'Studium IU (344 €)', 'Versicherungen (125,37 €)', 'TR-Karte (200 €)', 'Mobilfunk & Abos (21,43 €)'],
       [800, 394, 344, 125.37, 200, 21.43],
@@ -483,7 +513,6 @@
       'Basis-Budget'
     );
 
-    // ETF Simulator Chart
     let etfChart;
     function renderEtf() {
       const r = parseFloat(document.getElementById('retSlider').value) / 100;
@@ -510,7 +539,6 @@
     document.getElementById('retSlider').addEventListener('input', renderEtf);
     renderEtf();
 
-    // Local PDF / CSV Import + Monats-Coach
     let parsedTx = JSON.parse(localStorage.getItem('luca_privat_app_tx') || '[]');
 
     function getMonthKey(dateStr) {
@@ -587,24 +615,15 @@
       document.getElementById('mNet').className = 'text-lg font-bold tabular mt-1 ' + ((mIn - mOut) >= 0 ? 'text-emerald-400' : 'text-rose-400');
       document.getElementById('mTopCat').textContent = top ? `${top[0]} (${fmt(top[1])})` : '—';
 
-      // Coach-Hinweis erstellen
       const label = formatMonthLabel(selMonth);
       let advice = `Im <strong>${label}</strong> hast du insgesamt <strong>${fmt(mOut)}</strong> ausgegeben (Einnahmen: <strong>${fmt(mIn)}</strong>). `;
-      if (top) {
-        advice += `Dein größter Block war <strong>${top[0]}</strong> mit <strong>${fmt(top[1])}</strong>. `;
-      }
-      if ((catMap['Bankgebühren'] || 0) > 0) {
-        advice += `Achtung: Es fielen <strong>${fmt(catMap['Bankgebühren'])}</strong> Bankgebühren/Rücklastschriften an – halte vor Monatsende etwas mehr Puffer auf dem Girokonto. `;
-      } else if ((catMap['Online & Abos'] || 0) > 250) {
-        advice += `Tipp für nächsten Monat: Prüfe deine <strong>Online- &amp; Abo-Ausgaben (${fmt(catMap['Online & Abos'])})</strong> – hier steckt oft das größte Sparpotenzial.`;
-      } else if ((mIn - mOut) < 0) {
-        advice += `Tipp: Der Monat liegt aktuell im Minus (${fmt(mIn - mOut)}). Prüfe, ob ein Gehaltseingang noch aussteht oder Sonderkäufe angefallen sind.`;
-      } else {
-        advice += `Guter Kurs – der Monat ist positiv (${fmt(mIn - mOut)}).`;
-      }
+      if (top) advice += `Dein größter Block war <strong>${top[0]}</strong> mit <strong>${fmt(top[1])}</strong>. `;
+      if ((catMap['Bankgebühren'] || 0) > 0) advice += `Achtung: Es fielen <strong>${fmt(catMap['Bankgebühren'])}</strong> Bankgebühren/Rücklastschriften an – halte vor Monatsende etwas mehr Puffer auf dem Girokonto. `;
+      else if ((catMap['Online & Abos'] || 0) > 250) advice += `Tipp für nächsten Monat: Prüfe deine <strong>Online- & Abo-Ausgaben (${fmt(catMap['Online & Abos'])})</strong>.`;
+      else if ((mIn - mOut) < 0) advice += `Tipp: Der Monat liegt aktuell im Minus (${fmt(mIn - mOut)}).`;
+      else advice += `Guter Kurs – der Monat ist positiv (${fmt(mIn - mOut)}).`;
       document.getElementById('coachBox').innerHTML = advice;
 
-      // Grafik oben auf den ausgewählten Monat aktualisieren
       if (entries.length) {
         const palette = ['#10b981', '#6366f1', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#f43f5e', '#64748b'];
         renderCostChart(
@@ -635,7 +654,7 @@
         <tr>
           <td class="px-4 py-2 tabular text-slate-400 whitespace-nowrap">${t.date}</td>
           <td class="px-4 py-2 text-slate-400 whitespace-nowrap">${t.source}</td>
-          <td class="px-4 py-2 max-w-[420px] truncate" title="${t.text.replace(/"/g, '&quot;')}">${t.text}</td>
+          <td class="px-4 py-2 max-w-[420px] truncate" title="${t.text.replace(/"/g, '"')}">${t.text}</td>
           <td class="px-4 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200">${t.cat}</span></td>
           <td class="px-4 py-2 text-right tabular font-semibold whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-slate-100'}">${fmt(t.amount)}</td>
         </tr>
@@ -753,8 +772,6 @@
       r.readAsText(f);
     });
 
-    
-    // Schulden & Steuer Checkliste (localStorage)
     let debtState = JSON.parse(localStorage.getItem('luca_debt_state') || '{}');
     let customDebts = JSON.parse(localStorage.getItem('luca_custom_debts') || '[]');
 
@@ -835,13 +852,41 @@
     renderCustomDebts();
     syncDebtCheckboxes();
 
-    
-    // Optionales config.json laden (für GitHub Pages / laufende Anpassungen ohne Code-Umbau)
+    function updateBalanceAndForecast(cfg) {
+      const giro = Number(cfg?.balances?.giro ?? 16.69);
+      const trCash = Number(cfg?.balances?.trCardBudget ?? 200.0);
+      const etfMonthly = Number(cfg?.balances?.etfMonthly ?? 300.0);
+      const income = Number(cfg?.budget?.monthlyIncome ?? 2484.0);
+      const fixed = Number(cfg?.budget?.monthlyFixed ?? 1884.8);
+      const savingsReserve = Math.max(0, income - fixed - etfMonthly);
+
+      const availableTotal = giro + savingsReserve + trCash;
+      const forecastEnd = availableTotal + income - fixed - etfMonthly;
+      const surplus = income - fixed;
+
+      document.getElementById('kpiBalance').textContent = fmt(giro);
+      document.getElementById('kpiAvailableTotal').textContent = fmt(availableTotal);
+      document.getElementById('kpiAvailableSub').textContent = `Giro (${fmt(giro)}) + Rücklage (${fmt(savingsReserve)}) + TR (${fmt(trCash)})`;
+
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const nextLabel = `${monthNames[String(next.getMonth() + 1).padStart(2, '0')] || 'Nächster Monat'} ${next.getFullYear()}`;
+      document.getElementById('forecastTitle').textContent = `Prognose für ${nextLabel}`;
+      document.getElementById('forecastPufferBadge').textContent = `Überschuss: ${surplus >= 0 ? '+' : ''}${fmt(surplus)}`;
+      document.getElementById('fcIncome').textContent = fmt(income);
+      document.getElementById('fcFixed').textContent = fmt(fixed);
+      document.getElementById('fcEtf').textContent = fmt(etfMonthly);
+      document.getElementById('fcEndBalance').textContent = fmt(forecastEnd);
+      document.getElementById('forecastNote').innerHTML =
+        `Verfügbar (${fmt(availableTotal)}) + Einnahmen (${fmt(income)}) − Fixkosten/TR (${fmt(fixed)}) − ETF (${fmt(etfMonthly)}) = <strong>${fmt(forecastEnd)}</strong> rechnerischer Endstand für ${nextLabel}.`;
+    }
+
     async function loadExternalConfig() {
       try {
         const res = await fetch('./config.json', { cache: 'no-store' });
         if (!res.ok) return;
         const cfg = await res.json();
+        updateBalanceAndForecast(cfg);
         if (cfg.budget) {
           const inc = Number(cfg.budget.monthlyIncome);
           const fix = Number(cfg.budget.monthlyFixed);
@@ -863,12 +908,13 @@
           }
         }
       } catch (e) {
-        // Lokal über file:// greift automatisch der eingebaute Standardwert
+        updateBalanceAndForecast(null);
       }
     }
-    loadExternalConfig();
 
+    loadExternalConfig();
     if (parsedTx.length) renderTx();
   </script>
 </body>
 </html>
+```[cite: 12]
