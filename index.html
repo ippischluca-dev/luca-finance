@@ -107,18 +107,18 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 pt-safe px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 space-y-6 max-w-[1320px] w-full">
+    <main class="flex-1 pt-safe px-4 sm:px-6 lg:px-8 pb-28 md:pb-8 space-y-6 max-w-[1320px] w-full">
 
-      <!-- TAB 1: HEUTE & FOKUS (AMBER / GOLD + STICKY HEADER) -->
+      <!-- TAB 1: HEUTE & FOKUS (AMBER / GOLD) -->
       <section id="tab-today" class="tab-panel space-y-5">
-        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#0B0D10]/90 backdrop-blur-md border-b border-amber-400/20 flex items-center justify-between gap-3">
+        <header class="pb-3 border-b border-amber-400/30 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="md:hidden relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-amber-400/80 shrink-0 bg-amber-500/20 flex items-center justify-center font-extrabold text-amber-300">
               <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[74%_26%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
               <span class="hidden w-full h-full items-center justify-center">L</span>
             </div>
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300">Heute & Fokus</h1>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300 leading-tight">Heute & Fokus</h1>
               <p id="todayDate" class="text-xs text-amber-200/75">Wird geladen...</p>
             </div>
           </div>
@@ -172,9 +172,9 @@
 
       <!-- TAB 2: FINANZEN (PRIVAT - FARBENFROHER BROKER-LOOK) -->
       <section id="tab-finance" class="tab-panel hidden space-y-5">
-        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#070B0E]/90 backdrop-blur-md border-b border-emerald-400/25 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-300">Portfolio</h1>
+        <header class="pb-3 border-b border-emerald-400/30 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-3">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-300 leading-tight">Portfolio</h1>
             <button id="finModeCashBtn" class="text-lg sm:text-xl font-bold text-slate-400 hover:text-cyan-300 transition">Cash</button>
           </div>
           <div class="flex items-center gap-2">
@@ -213,7 +213,7 @@
           </div>
         </div>
 
-        <!-- Farbenfroher Promo / Status Banner (wie im Broker-Screen, aber mit Glow) -->
+        <!-- Farbenfroher Status Banner -->
         <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 rounded-2xl p-4 sm:p-5 text-white flex items-center justify-between gap-4 shadow-lg shadow-indigo-600/25">
           <div>
             <div class="text-sm sm:text-base font-extrabold" id="finBannerTitle">Auf Kurs – Überschuss & Puffer im Blick</div>
@@ -289,12 +289,12 @@
 
       <!-- TAB 3: TRAINING (STRAVA-ORANGE) -->
       <section id="tab-training" class="tab-panel hidden space-y-5">
-        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#111214]/90 backdrop-blur-md border-b border-[#FC4C02]/35 flex flex-wrap items-center justify-between gap-3">
+        <header class="pb-3 border-b border-[#FC4C02]/40 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FC4C02]">Training & Gesundheit</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FC4C02] leading-tight">Training & Gesundheit</h1>
             <p class="text-xs text-orange-200/75">Strava-Mode · Wochenplan, Kernwerte & Ziel 2027</p>
           </div>
-          <div class="px-4 py-2 rounded-xl bg-[#FC4C02] text-white text-xs font-extrabold tabular shadow-lg shadow-orange-600/30" id="rarCountdown">Rad am Ring 2027</div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-[#FC4C02] text-white text-xs font-extrabold tabular shadow-lg shadow-orange-600/30" id="rarCountdown">Rad am Ring 2027</div>
         </header>
 
         <div class="bg-gradient-to-r from-[#FC4C02]/25 to-orange-500/10 border border-[#FC4C02]/50 rounded-2xl p-5 space-y-2">
@@ -341,15 +341,18 @@
 
       <!-- TAB 4: FAHRRAD XXL (ROT + LOGO-BADGE) -->
       <section id="tab-work" class="tab-panel hidden space-y-5">
-        <header class="sticky top-0 z-30 bg-gradient-to-r from-[#E11D2E] via-[#DC2626] to-[#991B1B] rounded-2xl p-5 shadow-xl shadow-red-600/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <header class="pb-3 border-b border-red-500/40 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/30 backdrop-blur flex items-baseline gap-1.5 text-white select-none">
-              <span class="text-xl sm:text-2xl font-normal tracking-tight">Fahrrad</span>
-              <span class="text-xl sm:text-2xl font-black tracking-tighter">XXL</span>
+            <div class="px-3 py-1 rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#B91C1C] flex items-baseline gap-1 text-white select-none shadow">
+              <span class="text-lg font-normal tracking-tight">Fahrrad</span>
+              <span class="text-lg font-black tracking-tighter">XXL</span>
             </div>
-            <p class="text-xs text-white/90">Fürth · Flächenleitung · Dynamics 365</p>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">Fürth</h1>
+              <p class="text-[11px] text-red-200/80">Flächenleitung · Dynamics 365 · Events</p>
+            </div>
           </div>
-          <span class="self-start sm:self-center px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold">Store Ops</span>
+          <span class="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold">Store Ops</span>
         </header>
 
         <div class="bg-[#0D1116]/90 border border-red-500/35 rounded-2xl p-5 space-y-4">
@@ -364,13 +367,11 @@
 
       <!-- TAB 5: CONTENT & BRAND AMBASSADOR (YOUTUBE ROT / SCHWARZ / WEISS) -->
       <section id="tab-content" class="tab-panel hidden space-y-5">
-        <header class="sticky top-0 z-30 bg-black/95 backdrop-blur border border-red-600/50 rounded-2xl p-5 flex items-center justify-between gap-4 shadow-xl shadow-red-600/20">
-          <div class="flex items-center gap-3.5">
-            <svg class="w-11 h-8 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            <div>
-              <h1 class="text-2xl font-extrabold tracking-tight text-white">Content & Ambassador</h1>
-              <p class="text-xs text-white/70">Project 27 · Reels · uvex & GripGrab</p>
-            </div>
+        <header class="pb-3 border-b border-red-600/45 flex items-center gap-3">
+          <svg class="w-10 h-7 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">Content & Ambassador</h1>
+            <p class="text-xs text-white/70">Project 27 · Reels · uvex & GripGrab</p>
           </div>
         </header>
 
@@ -401,18 +402,18 @@
 
       <!-- TAB 6: STUDIUM (IU - INDIGO + IU LOGO) -->
       <section id="tab-study" class="tab-panel hidden space-y-5">
-        <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-900/95 via-violet-900/95 to-purple-900/95 backdrop-blur border border-indigo-400/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-indigo-500/15">
+        <header class="pb-3 border-b border-indigo-400/35 flex items-center justify-between gap-3">
           <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Studium (IU)</h1>
-            <p class="text-xs text-indigo-200/80">Sportmanagement · Module, ECTS & Notenschnitt</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-200 leading-tight">Studium (IU)</h1>
+            <p class="text-xs text-indigo-200/75">Sportmanagement · Module, ECTS & Schnitt</p>
           </div>
-          <div class="self-start sm:self-center flex items-center gap-2.5 bg-white text-slate-900 px-3.5 py-2 rounded-xl shadow">
-            <svg width="26" height="24" viewBox="0 0 26 24" fill="currentColor" aria-label="IU Logo">
+          <div class="shrink-0 flex items-center gap-2 bg-white text-slate-900 px-2.5 py-1.5 rounded-lg shadow">
+            <svg width="20" height="18" viewBox="0 0 26 24" fill="currentColor" aria-label="IU Logo">
               <circle cx="4" cy="3.2" r="2.6"/>
               <rect x="1.6" y="7.5" width="4.8" height="15" rx="0.5"/>
               <path d="M10.2 7.5h4.8v9.2c0 1.4.8 2.2 2.2 2.2s2.2-.8 2.2-2.2V7.5h4.8v9.6c0 3.7-2.6 5.9-7 5.9s-7-2.2-7-5.9V7.5z"/>
             </svg>
-            <div class="text-[8px] font-bold leading-tight tracking-wider uppercase text-slate-700 border-l border-slate-300 pl-2">
+            <div class="text-[6.5px] font-bold leading-tight tracking-wider uppercase text-slate-700 border-l border-slate-300 pl-1.5 hidden sm:block">
               International<br>University of<br>Applied Sciences
             </div>
           </div>
@@ -449,18 +450,35 @@
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Bottom Navigation (ALLE 6 ICONS EXAKT AUSGERICHTET) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B0E12]/95 backdrop-blur border-t border-slate-200 dark:border-white/10 pb-safe">
-      <div class="grid grid-cols-6 text-[10px]">
-        <button data-tab="today" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">⚡</span>Heute</button>
-        <button data-tab="finance" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">💶</span>Geld</button>
-        <button data-tab="training" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🚴</span>Sport</button>
-        <button data-tab="work" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🏪</span>XXL</button>
-        <button data-tab="content" class="mob-btn py-2.5 flex flex-col items-center gap-0.5">
-          <svg class="w-5 h-4 mb-0.5" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          Video
+      <div class="grid grid-cols-6 text-[10px] items-end">
+        <button data-tab="today" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center text-lg leading-none">⚡</span>
+          <span class="leading-none">Heute</span>
         </button>
-        <button data-tab="study" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🎓</span>Uni</button>
+        <button data-tab="finance" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center text-lg leading-none">💶</span>
+          <span class="leading-none">Geld</span>
+        </button>
+        <button data-tab="training" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center text-lg leading-none">🚴</span>
+          <span class="leading-none">Sport</span>
+        </button>
+        <button data-tab="work" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center text-lg leading-none">🏪</span>
+          <span class="leading-none">XXL</span>
+        </button>
+        <button data-tab="content" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center">
+            <svg class="w-5 h-4 block" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </span>
+          <span class="leading-none">Video</span>
+        </button>
+        <button data-tab="study" class="mob-btn py-2 flex flex-col items-center justify-end gap-1 transition">
+          <span class="h-6 flex items-center justify-center text-lg leading-none">🎓</span>
+          <span class="leading-none">Uni</span>
+        </button>
       </div>
     </nav>
   </div>
@@ -615,7 +633,7 @@
       });
       document.querySelectorAll('.mob-btn').forEach(b => {
         const active = b.dataset.tab === target;
-        b.className = 'mob-btn py-2.5 flex flex-col items-center gap-0.5 transition ' + (active ? tabStyles[target].mob : 'text-slate-400');
+        b.className = 'mob-btn py-2 flex flex-col items-center justify-end gap-1 transition ' + (active ? tabStyles[target].mob : 'text-slate-400');
       });
     }
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
