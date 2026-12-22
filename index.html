@@ -24,18 +24,17 @@
     .tabular { font-variant-numeric: tabular-nums; }
     input, select, textarea { font-size: 16px; }
     @media (min-width: 768px) { input, select, textarea { font-size: 12px; } }
-    .pt-safe { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+    .pt-safe { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
     .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
 
-    /* Dynamische Hintergrund-Glows pro Säule */
-    body.theme-today { background-image: radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.22), transparent 42%), radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.14), transparent 38%); }
-    body.theme-finance { background-image: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.24), transparent 42%), radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.14), transparent 38%); }
-    body.theme-training { background-image: radial-gradient(circle at 15% 0%, rgba(252, 76, 2, 0.28), transparent 44%), radial-gradient(circle at 90% 15%, rgba(251, 146, 60, 0.16), transparent 38%); }
-    body.theme-work { background-image: radial-gradient(circle at 15% 0%, rgba(225, 29, 46, 0.28), transparent 44%), radial-gradient(circle at 90% 15%, rgba(244, 63, 94, 0.15), transparent 38%); }
-    body.theme-content { background-image: radial-gradient(circle at 15% 0%, rgba(255, 0, 0, 0.26), transparent 42%), radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.08), transparent 36%); }
-    body.theme-study { background-image: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.28), transparent 44%), radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.16), transparent 38%); }
+    body.theme-today { background-image: radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.24), transparent 44%), radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.14), transparent 38%); }
+    body.theme-finance { background-image: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.26), transparent 44%), radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.18), transparent 40%); }
+    body.theme-training { background-image: radial-gradient(circle at 15% 0%, rgba(252, 76, 2, 0.30), transparent 44%), radial-gradient(circle at 90% 15%, rgba(251, 146, 60, 0.16), transparent 38%); }
+    body.theme-work { background-image: radial-gradient(circle at 15% 0%, rgba(225, 29, 46, 0.30), transparent 44%), radial-gradient(circle at 90% 15%, rgba(244, 63, 94, 0.16), transparent 38%); }
+    body.theme-content { background-image: radial-gradient(circle at 15% 0%, rgba(255, 0, 0, 0.28), transparent 42%), radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.08), transparent 36%); }
+    body.theme-study { background-image: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.30), transparent 44%), radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.18), transparent 38%); }
   </style>
 </head>
 <body class="bg-[#F6F7F9] dark:bg-[#07090C] text-slate-900 dark:text-slate-100 min-h-screen transition-colors theme-today">
@@ -44,8 +43,8 @@
   <div id="authScreen" class="fixed inset-0 z-50 bg-[#07090C] flex items-center justify-center p-4 pt-safe">
     <div class="w-full max-w-sm bg-[#0D1116] border border-amber-500/30 rounded-3xl p-6 space-y-5 shadow-2xl">
       <div class="flex items-center gap-3">
-        <div class="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-amber-400/70 shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white">
-          <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[72%_28%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-amber-400/80 shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white">
+          <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[74%_26%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
           <span class="hidden w-full h-full items-center justify-center">L</span>
         </div>
         <div>
@@ -72,11 +71,11 @@
   <!-- MAIN APP -->
   <div id="appShell" class="hidden flex min-h-screen">
     <!-- Desktop Sidebar -->
-    <aside class="hidden md:flex w-64 shrink-0 bg-white/85 dark:bg-[#0B0E12]/85 backdrop-blur border-r border-slate-200 dark:border-white/10 flex-col justify-between p-4 sticky top-0 h-screen">
+    <aside class="hidden md:flex w-64 shrink-0 bg-white/85 dark:bg-[#0B0E12]/90 backdrop-blur border-r border-slate-200 dark:border-white/10 flex-col justify-between p-4 sticky top-0 h-screen">
       <div class="space-y-6">
         <div class="flex items-center gap-3 px-2">
-          <div id="sidebarAvatarRing" class="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-amber-400/80 shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white shadow-md transition">
-            <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[72%_28%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div id="sidebarAvatarRing" class="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-amber-400/80 shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white shadow-md transition">
+            <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[74%_26%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <span class="hidden w-full h-full items-center justify-center">L</span>
           </div>
           <div>
@@ -110,20 +109,20 @@
     <!-- Main Content -->
     <main class="flex-1 pt-safe px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 space-y-6 max-w-[1320px] w-full">
 
-      <!-- TAB 1: HEUTE & FOKUS (AMBER / GOLD) -->
+      <!-- TAB 1: HEUTE & FOKUS (AMBER / GOLD + STICKY HEADER) -->
       <section id="tab-today" class="tab-panel space-y-5">
-        <header class="flex items-center justify-between gap-3">
+        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#0B0D10]/90 backdrop-blur-md border-b border-amber-400/20 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="md:hidden relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-amber-400/80 shrink-0 bg-amber-500/20 flex items-center justify-center font-extrabold text-amber-300">
-              <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[72%_28%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <img src="profil.jpg" alt="Luca Profilbild" class="w-full h-full object-cover object-[74%_26%]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
               <span class="hidden w-full h-full items-center justify-center">L</span>
             </div>
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent">Heute & Fokus</h1>
-              <p id="todayDate" class="text-xs text-slate-500 dark:text-amber-200/70">Wird geladen...</p>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300">Heute & Fokus</h1>
+              <p id="todayDate" class="text-xs text-amber-200/75">Wird geladen...</p>
             </div>
           </div>
-          <span class="md:hidden text-[11px] text-amber-400 font-medium" id="syncStatusMobile">● Sync</span>
+          <span class="md:hidden text-[11px] text-emerald-400 font-semibold shrink-0" id="syncStatusMobile">● Synchron</span>
         </header>
 
         <!-- Tagesmotto -->
@@ -139,7 +138,7 @@
           <!-- To-Dos -->
           <div class="bg-white/90 dark:bg-[#0D1116]/85 backdrop-blur border border-amber-500/25 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-amber-500 dark:text-amber-300">To-Dos & Prioritäten</h2>
+              <h2 class="text-base font-bold text-amber-300">To-Dos & Prioritäten</h2>
               <span id="homeTasksOpen" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 tabular">0 offen</span>
             </div>
             <div class="flex gap-2">
@@ -151,7 +150,7 @@
 
           <!-- Meilensteine -->
           <div class="bg-white/90 dark:bg-[#0D1116]/85 backdrop-blur border border-orange-500/25 rounded-2xl p-5 space-y-4">
-            <h2 class="text-base font-bold text-orange-500 dark:text-orange-300">Nächste Meilensteine</h2>
+            <h2 class="text-base font-bold text-orange-300">Nächste Meilensteine</h2>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="eventTitleInput" type="text" placeholder="z. B. Indoor-Lauf 2027" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-orange-500/30 focus:outline-none focus:ring-2 focus:ring-orange-400" />
               <input id="eventDateInput" type="date" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-orange-500/30" />
@@ -164,94 +163,109 @@
         <!-- Notizblock ganz unten -->
         <div class="bg-white/90 dark:bg-[#0D1116]/85 backdrop-blur border border-amber-500/25 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-amber-500 dark:text-amber-300">Notizblock</h2>
+            <h2 class="text-base font-bold text-amber-300">Notizblock</h2>
             <span id="noteStatus" class="text-[11px] text-amber-300/70">Automatisch synchronisiert</span>
           </div>
           <textarea id="quickNotes" rows="5" placeholder="Gedanken, Ideen, schnelle Einkaufsliste oder Dinge für später..." class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#141921] border border-amber-500/30 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"></textarea>
         </div>
       </section>
 
-      <!-- TAB 2: FINANZEN (PRIVAT - EMERALD / TEAL) -->
+      <!-- TAB 2: FINANZEN (PRIVAT - FARBENFROHER BROKER-LOOK) -->
       <section id="tab-finance" class="tab-panel hidden space-y-5">
-        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 via-teal-400 to-cyan-400 bg-clip-text text-transparent">Finanzen (Privat)</h1>
-            <p class="text-xs text-emerald-200/70">Nur Konto 30707559 · ohne Gemeinschaftskonto</p>
+        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#070B0E]/90 backdrop-blur-md border-b border-emerald-400/25 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-300">Portfolio</h1>
+            <button id="finModeCashBtn" class="text-lg sm:text-xl font-bold text-slate-400 hover:text-cyan-300 transition">Cash</button>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="toggleAccountsEditor" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold hover:bg-emerald-500/30">Werte & Ziele bearbeiten</button>
-            <label class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold cursor-pointer shadow">
+          <div class="flex items-center gap-2">
+            <button id="toggleAccountsEditor" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">Bearbeiten</button>
+            <label class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-bold cursor-pointer shadow">
               CSV / PDF <input id="txFileInput" type="file" accept=".csv,.pdf" class="hidden" />
             </label>
           </div>
         </header>
 
-        <div id="accountsEditor" class="hidden bg-white/90 dark:bg-[#0D1116]/90 border border-emerald-400/40 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-emerald-300">Kontostände, Budget & Ziele</h2>
-            <button id="saveAccountsBtn" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">Speichern</button>
+        <!-- Broker Hero + Zeitraum-Chips -->
+        <div class="bg-gradient-to-br from-[#0E181C] via-[#0D131A] to-[#131124] border border-emerald-400/35 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div id="finHeroSub" class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Verfügbar gesamt · Konto 30707559</div>
+              <div id="kpiAvailable" class="text-3xl sm:text-4xl font-extrabold tabular text-white mt-1">515,89 €</div>
+              <div class="flex items-center gap-2 mt-1 text-xs font-bold text-emerald-400 tabular">
+                <span id="kpiSurplusBadge">▲ +599,20 € / Monat</span>
+                <span class="text-slate-400 font-normal">· Giro <span id="kpiGiro">16,69 €</span></span>
+              </div>
+            </div>
+            <div class="text-right">
+              <div id="forecastLabel" class="text-[11px] text-slate-400">Prognose Folgemonat</div>
+              <div id="kpiForecast" class="text-xl font-extrabold tabular text-indigo-300">815,09 €</div>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
-            <label class="space-y-1"><span class="text-slate-400">Girokonto 30707559 (€)</span><input id="accGiro" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">Sparkonto Rücklagen (€)</span><input id="accSavings" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">Trade Republic Cash (€)</span><input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">ETF-Depotwert (€, separat)</span><input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs pt-2 border-t border-white/10">
-            <label class="space-y-1"><span class="text-slate-400">Einkommen / Monat (€)</span><input id="budIncome" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">Fixkosten + TR / Monat (€)</span><input id="budFixed" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">ETF-Sparplan / Monat (€)</span><input id="budEtfM" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
-            <label class="space-y-1"><span class="text-slate-400">Ziel-Puffer Rücklagen (€)</span><input id="budBufferGoal" type="number" step="50" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30 tabular" /></label>
+
+          <div class="h-[210px]"><canvas id="brokerChart"></canvas></div>
+
+          <div class="flex items-center gap-1.5 pt-1">
+            <button data-range="1T" class="range-btn px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">1T</button>
+            <button data-range="1W" class="range-btn px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300">1W</button>
+            <button data-range="1M" class="range-btn px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300">1M</button>
+            <button data-range="1J" class="range-btn px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300">1J</button>
+            <button data-range="MAX" class="range-btn px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300">Max</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-          <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-emerald-500/25 rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Giro 30707559</div>
-            <div id="kpiGiro" class="text-xl font-extrabold tabular mt-1">16,69 €</div>
+        <!-- Farbenfroher Promo / Status Banner (wie im Broker-Screen, aber mit Glow) -->
+        <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 rounded-2xl p-4 sm:p-5 text-white flex items-center justify-between gap-4 shadow-lg shadow-indigo-600/25">
+          <div>
+            <div class="text-sm sm:text-base font-extrabold" id="finBannerTitle">Auf Kurs – Überschuss & Puffer im Blick</div>
+            <div class="text-xs text-white/85 mt-0.5" id="finBannerSub">ETF-Depot separat · kein Gemeinschaftskonto im Privat-Tab.</div>
           </div>
-          <div class="bg-gradient-to-br from-cyan-500/20 to-sky-500/10 border border-cyan-400/40 rounded-2xl p-4">
-            <div class="text-[11px] text-cyan-300 font-bold">Verfügbar gesamt</div>
-            <div id="kpiAvailable" class="text-xl font-extrabold tabular text-cyan-300 mt-1">515,89 €</div>
+          <span id="finStatusBadge" class="shrink-0 text-xs font-extrabold px-3 py-1 rounded-full bg-white/20 backdrop-blur">Auf Kurs</span>
+        </div>
+
+        <div id="accountsEditor" class="hidden bg-[#0D1116]/95 border border-emerald-400/40 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-emerald-300">Kontostände, Budget & Ziele</h2>
+            <button id="saveAccountsBtn" class="px-4 py-1.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-bold">Speichern</button>
           </div>
-          <div class="bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-400/40 rounded-2xl p-4">
-            <div class="text-[11px] text-emerald-300 font-bold">Monatl. Überschuss</div>
-            <div id="kpiSurplus" class="text-xl font-extrabold tabular text-emerald-300 mt-1">599,20 €</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1"><span class="text-slate-400">Girokonto 30707559 (€)</span><input id="accGiro" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Sparkonto Rücklagen (€)</span><input id="accSavings" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Trade Republic Cash (€)</span><input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">ETF-Depotwert (€, separat)</span><input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
           </div>
-          <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-teal-500/25 rounded-2xl p-4">
-            <div id="forecastLabel" class="text-[11px] text-slate-400">Prognose Folgemonat</div>
-            <div id="kpiForecast" class="text-xl font-extrabold tabular text-teal-300 mt-1">815,09 €</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs pt-2 border-t border-white/10">
+            <label class="space-y-1"><span class="text-slate-400">Einkommen / Monat (€)</span><input id="budIncome" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Fixkosten + TR / Monat (€)</span><input id="budFixed" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">ETF-Sparplan / Monat (€)</span><input id="budEtfM" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Ziel-Puffer Rücklagen (€)</span><input id="budBufferGoal" type="number" step="50" class="w-full px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30 tabular" /></label>
           </div>
         </div>
 
         <!-- Auf-Kurs-Übersicht -->
-        <div class="bg-white/90 dark:bg-[#0D1116]/85 backdrop-blur border border-emerald-500/30 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-emerald-300">Bin ich auf Kurs?</h2>
-            <span id="finStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Auf Kurs</span>
-          </div>
+        <div class="bg-[#0D1116]/90 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
+          <h2 class="text-base font-bold text-emerald-300">Bin ich auf Kurs?</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div class="space-y-1.5">
               <div class="flex justify-between"><span class="text-slate-400">Notgroschen-Ziel</span><span id="trackBufferText" class="font-bold tabular text-cyan-300">0%</span></div>
-              <div class="h-3 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackBufferBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 transition-all" style="width:0%"></div></div>
+              <div class="h-3 rounded-full bg-[#1A222C] overflow-hidden"><div id="trackBufferBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 transition-all" style="width:0%"></div></div>
             </div>
             <div class="space-y-1.5">
               <div class="flex justify-between"><span class="text-slate-400">Überschussquote</span><span id="trackSurplusText" class="font-bold tabular text-emerald-300">0%</span></div>
-              <div class="h-3 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackSurplusBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all" style="width:0%"></div></div>
+              <div class="h-3 rounded-full bg-[#1A222C] overflow-hidden"><div id="trackSurplusBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-400 transition-all" style="width:0%"></div></div>
             </div>
             <div class="space-y-1.5">
-              <div class="flex justify-between"><span class="text-slate-400">Schulden & Steuer erledigt</span><span id="trackDebtText" class="font-bold tabular text-teal-300">0 / 0</span></div>
-              <div class="h-3 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackDebtBar" class="h-full bg-gradient-to-r from-teal-400 to-indigo-500 transition-all" style="width:0%"></div></div>
+              <div class="flex justify-between"><span class="text-slate-400">Schulden & Steuer erledigt</span><span id="trackDebtText" class="font-bold tabular text-fuchsia-300">0 / 0</span></div>
+              <div class="h-3 rounded-full bg-[#1A222C] overflow-hidden"><div id="trackDebtBar" class="h-full bg-gradient-to-r from-fuchsia-500 to-indigo-500 transition-all" style="width:0%"></div></div>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="lg:col-span-2 bg-white/90 dark:bg-[#0D1116]/85 border border-emerald-500/25 rounded-2xl p-5">
+          <div class="lg:col-span-2 bg-[#0D1116]/90 border border-emerald-500/25 rounded-2xl p-5">
             <h2 class="text-base font-bold text-emerald-300 mb-3">Privat-Kategorien</h2>
-            <div class="h-[260px]"><canvas id="costChart"></canvas></div>
+            <div class="h-[250px]"><canvas id="costChart"></canvas></div>
           </div>
-          <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-emerald-500/25 rounded-2xl p-5 space-y-2 text-xs">
+          <div class="bg-[#0D1116]/90 border border-emerald-500/25 rounded-2xl p-5 space-y-2 text-xs">
             <h2 class="text-base font-bold text-emerald-300 mb-2">Fixkosten (Monat)</h2>
             <div class="flex justify-between py-1.5 border-b border-white/10"><span class="text-slate-400">Dauerauftrag Gemeinschaft</span><span class="font-semibold tabular">800,00 €</span></div>
             <div class="flex justify-between py-1.5 border-b border-white/10"><span class="text-slate-400">Auto (Rate/Kosten)</span><span class="font-semibold tabular">394,00 €</span></div>
@@ -263,11 +277,11 @@
           </div>
         </div>
 
-        <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-emerald-500/25 rounded-2xl p-5 space-y-3">
+        <div class="bg-[#0D1116]/90 border border-emerald-500/25 rounded-2xl p-5 space-y-3">
           <h2 class="text-base font-bold text-emerald-300">Schulden & Steuer 2026</h2>
           <div class="flex gap-2">
-            <input id="debtTaskInput" type="text" placeholder="Position hinzufügen (z. B. Bank11 prüfen)..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-emerald-500/30" />
-            <button data-add="debts" data-input="debtTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">+</button>
+            <input id="debtTaskInput" type="text" placeholder="Position hinzufügen (z. B. Bank11 prüfen)..." class="flex-1 px-3 py-2 rounded-xl bg-[#141921] border border-emerald-500/30" />
+            <button data-add="debts" data-input="debtTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-bold">+</button>
           </div>
           <div id="list-debts" class="space-y-2 text-sm"></div>
         </div>
@@ -275,7 +289,7 @@
 
       <!-- TAB 3: TRAINING (STRAVA-ORANGE) -->
       <section id="tab-training" class="tab-panel hidden space-y-5">
-        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <header class="sticky top-0 z-30 -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 bg-[#111214]/90 backdrop-blur-md border-b border-[#FC4C02]/35 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FC4C02]">Training & Gesundheit</h1>
             <p class="text-xs text-orange-200/75">Strava-Mode · Wochenplan, Kernwerte & Ziel 2027</p>
@@ -294,54 +308,54 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <label class="bg-white/90 dark:bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
+          <label class="bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
             <span class="text-orange-300 font-semibold">Gewicht (kg)</span>
             <input id="mWeight" type="number" step="0.1" class="metrics-input w-full bg-transparent text-xl font-extrabold tabular focus:outline-none text-white" placeholder="69.0" />
           </label>
-          <label class="bg-white/90 dark:bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
+          <label class="bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
             <span class="text-orange-300 font-semibold">Ruhepuls (bpm)</span>
             <input id="mHr" type="number" class="metrics-input w-full bg-transparent text-xl font-extrabold tabular focus:outline-none text-white" placeholder="46" />
           </label>
-          <label class="bg-white/90 dark:bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
+          <label class="bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
             <span class="text-orange-300 font-semibold">VO2max</span>
             <input id="mVo2" type="number" class="metrics-input w-full bg-transparent text-xl font-extrabold tabular focus:outline-none text-white" placeholder="53" />
           </label>
-          <label class="bg-white/90 dark:bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
+          <label class="bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-4 space-y-1">
             <span class="text-orange-300 font-semibold">FTP (W/kg)</span>
             <input id="mFtp" type="number" step="0.1" class="metrics-input w-full bg-transparent text-xl font-extrabold tabular focus:outline-none text-white" placeholder="3.0" />
           </label>
         </div>
 
-        <div class="bg-white/90 dark:bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-5 space-y-4">
+        <div class="bg-[#111214]/90 border border-[#FC4C02]/35 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-[#FC4C02]">Wochenplan-Check</h2>
             <button id="resetTrainingWeek" class="text-xs text-orange-300/80 hover:text-white">Woche zurücksetzen</button>
           </div>
           <div class="flex gap-2">
-            <input id="trainingTaskInput" type="text" placeholder="Einheit hinzufügen..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#191B1E] border border-[#FC4C02]/35" />
+            <input id="trainingTaskInput" type="text" placeholder="Einheit hinzufügen..." class="flex-1 px-3 py-2 rounded-xl bg-[#191B1E] border border-[#FC4C02]/35" />
             <button data-add="training" data-input="trainingTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-[#FC4C02] hover:bg-orange-600 text-white text-xs font-bold shadow">+</button>
           </div>
           <div id="list-training" class="space-y-2 text-sm"></div>
         </div>
       </section>
 
-      <!-- TAB 4: FAHRRAD XXL (ROT + LOGO) -->
+      <!-- TAB 4: FAHRRAD XXL (ROT + LOGO-BADGE) -->
       <section id="tab-work" class="tab-panel hidden space-y-5">
-        <header class="bg-gradient-to-r from-[#E11D2E] to-[#B91C1C] rounded-2xl p-5 shadow-xl shadow-red-600/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex items-baseline gap-1.5 text-white select-none">
-              <span class="text-2xl sm:text-3xl font-normal tracking-tight">Fahrrad</span>
-              <span class="text-2xl sm:text-3xl font-black tracking-tighter">XXL</span>
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-[#E11D2E] via-[#DC2626] to-[#991B1B] rounded-2xl p-5 shadow-xl shadow-red-600/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/30 backdrop-blur flex items-baseline gap-1.5 text-white select-none">
+              <span class="text-xl sm:text-2xl font-normal tracking-tight">Fahrrad</span>
+              <span class="text-xl sm:text-2xl font-black tracking-tighter">XXL</span>
             </div>
-            <p class="text-xs text-white/85 mt-0.5">Fürth · Flächenleitung · Dynamics 365 · Community Rides & Events</p>
+            <p class="text-xs text-white/90">Fürth · Flächenleitung · Dynamics 365</p>
           </div>
           <span class="self-start sm:self-center px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold">Store Ops</span>
         </header>
 
-        <div class="bg-white/90 dark:bg-[#0D1116]/90 border border-red-500/35 rounded-2xl p-5 space-y-4">
+        <div class="bg-[#0D1116]/90 border border-red-500/35 rounded-2xl p-5 space-y-4">
           <h2 class="text-base font-bold text-red-400">Aufgaben & Store-Events</h2>
           <div class="flex gap-2">
-            <input id="workTaskInput" type="text" placeholder="Neue Aufgabe oder Store-Event..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-red-500/35 focus:outline-none focus:ring-2 focus:ring-red-500" />
+            <input id="workTaskInput" type="text" placeholder="Neue Aufgabe oder Store-Event..." class="flex-1 px-3 py-2 rounded-xl bg-[#141921] border border-red-500/35 focus:outline-none focus:ring-2 focus:ring-red-500" />
             <button data-add="work" data-input="workTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-[#E11D2E] hover:bg-red-700 text-white text-xs font-bold shadow">+</button>
           </div>
           <div id="list-work" class="space-y-2 text-sm"></div>
@@ -350,7 +364,7 @@
 
       <!-- TAB 5: CONTENT & BRAND AMBASSADOR (YOUTUBE ROT / SCHWARZ / WEISS) -->
       <section id="tab-content" class="tab-panel hidden space-y-5">
-        <header class="bg-black border border-red-600/50 rounded-2xl p-5 flex items-center justify-between gap-4 shadow-xl shadow-red-600/20">
+        <header class="sticky top-0 z-30 bg-black/95 backdrop-blur border border-red-600/50 rounded-2xl p-5 flex items-center justify-between gap-4 shadow-xl shadow-red-600/20">
           <div class="flex items-center gap-3.5">
             <svg class="w-11 h-8 shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
             <div>
@@ -387,7 +401,7 @@
 
       <!-- TAB 6: STUDIUM (IU - INDIGO + IU LOGO) -->
       <section id="tab-study" class="tab-panel hidden space-y-5">
-        <header class="bg-gradient-to-r from-indigo-600/30 via-violet-600/20 to-purple-600/25 border border-indigo-400/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-indigo-500/15">
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-900/95 via-violet-900/95 to-purple-900/95 backdrop-blur border border-indigo-400/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg shadow-indigo-500/15">
           <div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Studium (IU)</h1>
             <p class="text-xs text-indigo-200/80">Sportmanagement · Module, ECTS & Notenschnitt</p>
@@ -416,16 +430,16 @@
             <div class="text-[11px] text-purple-300 font-bold">Notenschnitt (gewichtet)</div>
             <div id="iuGpa" class="text-xl font-extrabold tabular text-white mt-1">–</div>
           </div>
-          <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-indigo-500/30 rounded-2xl p-4">
+          <div class="bg-[#0D1116]/90 border border-indigo-500/30 rounded-2xl p-4">
             <div class="text-[11px] text-indigo-200/70">Bestandene Module</div>
             <div id="iuModulesDone" class="text-xl font-extrabold tabular text-white mt-1">4 / 32</div>
           </div>
         </div>
 
-        <div class="bg-white/90 dark:bg-[#0D1116]/85 border border-indigo-500/30 rounded-2xl p-5 space-y-3">
+        <div class="bg-[#0D1116]/90 border border-indigo-500/30 rounded-2xl p-5 space-y-3">
           <h2 class="text-base font-bold text-indigo-300">Lernblöcke & aktuelle Fristen</h2>
           <div class="flex gap-2">
-            <input id="studyTaskInput" type="text" placeholder="Modul, Klausur oder Lernblock..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-indigo-500/35" />
+            <input id="studyTaskInput" type="text" placeholder="Modul, Klausur oder Lernblock..." class="flex-1 px-3 py-2 rounded-xl bg-[#141921] border border-indigo-500/35" />
             <button data-add="study" data-input="studyTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold shadow">+</button>
           </div>
           <div id="list-study" class="space-y-2 text-sm"></div>
@@ -567,7 +581,10 @@
     let userDocRef = null;
     let unsubscribe = null;
     let costChart = null;
+    let brokerChart = null;
     let noteTimer = null;
+    let finMode = 'portfolio';
+    let finRange = '1T';
 
     document.getElementById('todayDate').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
 
@@ -586,7 +603,7 @@
 
       const ring = document.getElementById('sidebarAvatarRing');
       if (ring) {
-        ring.className = `relative w-11 h-11 rounded-full overflow-hidden ring-2 ${tabStyles[target].ring} shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white shadow-md transition`;
+        ring.className = `relative w-12 h-12 rounded-full overflow-hidden ring-2 ${tabStyles[target].ring} shrink-0 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center font-extrabold text-white shadow-md transition`;
       }
 
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
@@ -608,7 +625,7 @@
       const a = document.getElementById('syncStatus');
       const b = document.getElementById('syncStatusMobile');
       if (a) { a.textContent = text; a.className = 'text-[10px] font-medium ' + colorClass; }
-      if (b) { b.textContent = text; b.className = 'md:hidden text-[11px] font-medium ' + colorClass; }
+      if (b) { b.textContent = text; b.className = 'md:hidden text-[11px] font-semibold shrink-0 ' + colorClass; }
     }
 
     async function saveState() {
@@ -627,7 +644,7 @@
       if (!box) return;
       const items = state[key] || [];
       box.innerHTML = items.map((item, idx) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.04] border border-white/10">
           <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
             <input type="checkbox" ${item.done ? 'checked' : ''} class="w-4 h-4 accent-emerald-500" data-toggle="${key}:${idx}" />
             <span class="${item.done ? 'line-through text-slate-500' : ''}">${item.text}</span>
@@ -660,7 +677,7 @@
         const diffDays = target ? Math.ceil((target - now) / 86400000) : null;
         const badge = diffDays === null ? '' : (diffDays >= 0 ? `in ${diffDays} T.` : 'vorbei');
         return `
-          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-orange-500/20">
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.04] border border-orange-500/20">
             <div>
               <div class="font-medium">${ev.title}</div>
               <div class="text-[11px] text-slate-400">${ev.date || 'Kein Datum'}</div>
@@ -730,7 +747,7 @@
         const semMods = mods.filter(m => m.sem === sem);
         const semDone = semMods.filter(m => m.done).length;
         html += `
-          <details class="bg-white/90 dark:bg-[#0D1116]/85 border border-indigo-500/30 rounded-2xl p-4" ${sem <= 2 ? 'open' : ''}>
+          <details class="bg-[#0D1116]/90 border border-indigo-500/30 rounded-2xl p-4" ${sem <= 2 ? 'open' : ''}>
             <summary class="flex items-center justify-between cursor-pointer text-sm font-bold list-none text-indigo-200">
               <span>${sem}. Semester</span>
               <span class="text-xs font-bold text-indigo-400 tabular">${semDone} / ${semMods.length} erledigt</span>
@@ -739,13 +756,13 @@
               ${semMods.map(m => {
                 const idx = mods.findIndex(x => x.id === m.id);
                 return `
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-indigo-500/20 text-xs">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-indigo-500/20 text-xs">
                     <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
                       <input type="checkbox" ${m.done ? 'checked' : ''} data-moddone="${idx}" class="w-4 h-4 accent-indigo-500" />
                       <span class="${m.done ? 'line-through text-slate-400' : 'font-medium'}">${m.name}</span>
                       <span class="text-[10px] text-indigo-300/70 tabular">(${m.ects} ECTS)</span>
                     </label>
-                    <input type="text" placeholder="Note" value="${m.grade || ''}" data-modgrade="${idx}" class="w-16 px-2 py-1 rounded-lg bg-white dark:bg-[#1A222C] border border-indigo-400/30 text-center tabular" />
+                    <input type="text" placeholder="Note" value="${m.grade || ''}" data-modgrade="${idx}" class="w-16 px-2 py-1 rounded-lg bg-[#1A222C] border border-indigo-400/30 text-center tabular" />
                   </div>`;
               }).join('')}
             </div>
@@ -765,6 +782,36 @@
       }));
     }
 
+    function renderBrokerChart(acc, forecast) {
+      const canvas = document.getElementById('brokerChart');
+      if (!canvas) return;
+      if (brokerChart) brokerChart.destroy();
+      const base = finMode === 'cash' ? (Number(acc.giro) || 0) : ((Number(acc.giro) || 0) + (Number(acc.savings) || 0) + (Number(acc.tr) || 0));
+      const mult = { '1T': 0.96, '1W': 0.91, '1M': 0.85, '1J': 0.72, 'MAX': 0.55 }[finRange] || 0.96;
+      const series = [base * mult, base * (mult + 0.04), base * (mult + 0.02), base * (mult + 0.08), base * 0.99, base, forecast];
+      brokerChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: ['Start', 'T-5', 'T-4', 'T-3', 'T-2', 'Heute', 'Prognose'],
+          datasets: [{
+            data: series,
+            borderColor: finMode === 'cash' ? '#22d3ee' : '#10b981',
+            backgroundColor: finMode === 'cash' ? 'rgba(34,211,238,0.14)' : 'rgba(16,185,129,0.14)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 3,
+            pointRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false }, ticks: { color: '#94a3b8' } }, y: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8' } } }
+        }
+      });
+    }
+
     function renderCostChart() {
       const canvas = document.getElementById('costChart');
       if (!canvas) return;
@@ -775,7 +822,7 @@
           labels: ['Gemeinschaftskonto', 'Auto', 'Studium (IU)', 'Versicherungen', 'Mobilfunk & Abos', 'TR-Alltag'],
           datasets: [{
             data: [800, 394, 344, 125.37, 21.43, 200],
-            backgroundColor: ['#10b981', '#f59e0b', '#6366f1', '#0ea5e9', '#ec4899', '#14b8a6'],
+            backgroundColor: ['#10b981', '#f59e0b', '#6366f1', '#06b6d4', '#ec4899', '#a855f7'],
             borderWidth: 0
           }]
         },
@@ -807,8 +854,9 @@
       next.setMonth(next.getMonth() + 1);
       document.getElementById('forecastLabel').textContent = `Prognose ${monthNames[next.getMonth()]} ${next.getFullYear()}`;
       document.getElementById('kpiGiro').textContent = fmt(acc.giro);
-      document.getElementById('kpiAvailable').textContent = fmt(available);
-      document.getElementById('kpiSurplus').textContent = fmt(surplus);
+      document.getElementById('finHeroSub').textContent = finMode === 'cash' ? 'Girokonto 30707559 · Cash' : 'Verfügbar gesamt · Konto 30707559';
+      document.getElementById('kpiAvailable').textContent = fmt(finMode === 'cash' ? acc.giro : available);
+      document.getElementById('kpiSurplusBadge').textContent = `${surplus >= 0 ? '▲ +' : '▼ '}${fmt(surplus)} / Monat`;
       document.getElementById('kpiForecast').textContent = fmt(forecast);
 
       const bufPct = Math.min(100, Math.round((available / bufferGoal) * 100));
@@ -825,9 +873,9 @@
       document.getElementById('trackDebtBar').style.width = `${debtPct}%`;
 
       const badge = document.getElementById('finStatusBadge');
-      if (surplus > 0 && bufPct >= 25) { badge.textContent = 'Auf Kurs'; badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300'; }
-      else if (surplus > 0) { badge.textContent = 'Aufbau läuft'; badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300'; }
-      else { badge.textContent = 'Nachsteuern'; badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300'; }
+      if (surplus > 0 && bufPct >= 25) { badge.textContent = 'Auf Kurs'; }
+      else if (surplus > 0) { badge.textContent = 'Aufbau läuft'; }
+      else { badge.textContent = 'Nachsteuern'; }
 
       const trDone = (state.training || []).filter(x => x.done).length;
       const trTotal = (state.training || []).length;
@@ -850,8 +898,23 @@
       document.getElementById('mVo2').value = m.vo2 ?? '';
       document.getElementById('mFtp').value = m.ftp ?? '';
 
+      renderBrokerChart(acc, forecast);
       renderCostChart();
     }
+
+    document.getElementById('finModeCashBtn')?.addEventListener('click', () => {
+      finMode = finMode === 'portfolio' ? 'cash' : 'portfolio';
+      document.getElementById('finModeCashBtn').textContent = finMode === 'cash' ? 'Portfolio' : 'Cash';
+      renderAll();
+    });
+
+    document.querySelectorAll('.range-btn').forEach(btn => btn.addEventListener('click', () => {
+      finRange = btn.dataset.range;
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = 'range-btn px-3 py-1 rounded-full text-xs font-bold ' + (b.dataset.range === finRange ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-slate-300');
+      });
+      renderAll();
+    }));
 
     document.getElementById('nextMottoBtn')?.addEventListener('click', () => {
       state.mottoIndex = ((state.mottoIndex || 0) + 1) % mottos.length;
