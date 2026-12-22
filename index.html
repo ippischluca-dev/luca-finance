@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Luca Life" />
   <meta name="theme-color" content="#07090C" />
   <title>Luca Life Dashboard</title>
@@ -24,7 +24,8 @@
     .tabular { font-variant-numeric: tabular-nums; }
     input, select, textarea { font-size: 16px; }
     @media (min-width: 768px) { input, select, textarea { font-size: 12px; } }
-    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .pt-safe { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
   </style>
@@ -32,7 +33,7 @@
 <body class="bg-[#F6F7F9] dark:bg-[#07090C] text-slate-900 dark:text-slate-100 min-h-screen transition-colors">
 
   <!-- LOGIN OVERLAY -->
-  <div id="authScreen" class="fixed inset-0 z-50 bg-[#07090C] flex items-center justify-center p-4">
+  <div id="authScreen" class="fixed inset-0 z-50 bg-[#07090C] flex items-center justify-center p-4 pt-safe">
     <div class="w-full max-w-sm bg-[#0D1116] border border-[#1B222A] rounded-3xl p-6 space-y-5 shadow-2xl">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-lg">L</div>
@@ -92,7 +93,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 space-y-6 max-w-[1320px] w-full">
+    <main class="flex-1 pt-safe px-4 sm:px-6 lg:px-8 pb-24 md:pb-8 space-y-6 max-w-[1320px] w-full">
 
       <!-- TAB 1: HEUTE & FOKUS -->
       <section id="tab-today" class="tab-panel space-y-5">
@@ -616,7 +617,6 @@
       e.target.value = '';
     });
 
-    // Auth & Realtime Firestore Sync
     document.getElementById('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const err = document.getElementById('authError');
