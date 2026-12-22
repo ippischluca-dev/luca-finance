@@ -2,8 +2,12 @@
 <html lang="de" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luca Finance – Privatkonto 30707559</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Luca Life" />
+  <meta name="theme-color" content="#07090C" />
+  <title>Luca Life Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -18,653 +22,636 @@
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
     .tabular { font-variant-numeric: tabular-nums; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    input, select, textarea { font-size: 16px; }
+    @media (min-width: 768px) { input, select, textarea { font-size: 12px; } }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
   </style>
 </head>
 <body class="bg-[#F6F7F9] dark:bg-[#07090C] text-slate-900 dark:text-slate-100 min-h-screen transition-colors">
-  <div class="flex min-h-screen">
-    <!-- Schlanke Sidebar -->
-    <aside class="w-60 shrink-0 bg-white dark:bg-[#0B0E12] border-r border-slate-200 dark:border-[#1B222A] flex flex-col justify-between p-4 sticky top-0 h-screen">
+
+  <!-- LOGIN OVERLAY -->
+  <div id="authScreen" class="fixed inset-0 z-50 bg-[#07090C] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#0D1116] border border-[#1B222A] rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-lg">L</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">Luca Life</h1>
+          <p class="text-xs text-slate-400">Sync via Firebase · Privat</p>
+        </div>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div class="space-y-1">
+          <label class="text-xs text-slate-400">E-Mail</label>
+          <input id="loginEmail" type="email" required placeholder="du@beispiel.de" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141921] border border-[#242E3A] text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs text-slate-400">Passwort</label>
+          <input id="loginPass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141921] border border-[#242E3A] text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <p id="authError" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">Einloggen</button>
+      </form>
+      <p class="text-[11px] text-slate-500 text-center">Nur für deinen Account freigegeben (Firestore Rules).</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="hidden flex min-h-screen">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex w-60 shrink-0 bg-white dark:bg-[#0B0E12] border-r border-slate-200 dark:border-[#1B222A] flex-col justify-between p-4 sticky top-0 h-screen">
       <div class="space-y-6">
-        <div class="flex items-center gap-3 px-2">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">L</div>
-          <div>
-            <div class="text-sm font-semibold leading-tight">Luca Finance</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Privat · 30707559</div>
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">L</div>
+            <div>
+              <div class="text-sm font-semibold leading-tight">Luca Life</div>
+              <div id="syncStatus" class="text-[10px] text-emerald-400">● Synchron</div>
+            </div>
           </div>
         </div>
 
         <nav class="space-y-1 text-xs font-medium">
-          <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-500/12 text-emerald-400 border border-emerald-500/25 text-left">Übersicht</button>
-          <button data-tab="import" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">Buchungen & Import</button>
-          <button data-tab="tax" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">Schulden & Steuer</button>
-          <button data-tab="etf" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D] text-left">ETF-Simulator</button>
+          <button data-tab="today" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">⚡ Heute & Fokus</button>
+          <button data-tab="finance" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">💶 Finanzen (Privat)</button>
+          <button data-tab="training" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🚴 Training</button>
+          <button data-tab="work" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🏪 Arbeit & Events</button>
+          <button data-tab="content" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🎬 Content</button>
+          <button data-tab="study" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🎓 Studium (IU)</button>
         </nav>
-
-        <!-- Kompaktes TR-Budget -->
-        <div class="bg-slate-50 dark:bg-[#10141A] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-3.5 space-y-2 text-xs">
-          <div class="flex justify-between items-center">
-            <span class="text-slate-400 font-medium">TR-Karte</span>
-            <span id="trPct" class="tabular text-emerald-400 font-semibold">0 %</span>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
-            <div id="trBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
-          </div>
-          <div class="text-[11px] text-slate-500 tabular"><span id="trSpent">0,00 €</span> / <span id="trBudgetLabel">200,00 €</span></div>
-        </div>
       </div>
 
       <div class="space-y-2 pt-4 border-t border-slate-200 dark:border-[#1B222A]">
-        <div class="grid grid-cols-2 gap-2">
-          <button id="exportBtn" class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D]">Backup</button>
-          <label class="px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D] text-center cursor-pointer">
-            Laden <input id="jsonImport" type="file" accept=".json" class="hidden" />
-          </label>
-        </div>
         <button id="themeBtn" class="w-full flex items-center justify-between px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] hover:bg-slate-100 dark:hover:bg-[#12171D]">
           <span>Design</span>
           <span id="themeLabel" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-[#161C24] font-semibold">DARK</span>
         </button>
+        <button id="logoutBtn" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#1B222A] text-slate-400 hover:text-rose-400">Ausloggen</button>
       </div>
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-6 lg:p-8 space-y-6 max-w-[1360px]">
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 space-y-6 max-w-[1320px] w-full">
 
-      <!-- TAB: ÜBERSICHT -->
-      <div id="tab-dashboard" class="space-y-6">
+      <!-- TAB 1: HEUTE & FOKUS -->
+      <section id="tab-today" class="tab-panel space-y-5">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Heute & Fokus</h1>
+            <p id="todayDate" class="text-xs text-slate-500">Wird geladen...</p>
+          </div>
+          <span class="md:hidden text-[11px] text-emerald-400" id="syncStatusMobile">● Cloud-Sync aktiv</span>
+        </header>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400">Verfügbar (Privat)</div>
+            <div id="homeAvailable" class="text-xl font-bold tabular text-sky-400 mt-1">515,89 €</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400">Prognose Folgemonat</div>
+            <div id="homeForecast" class="text-xl font-bold tabular text-emerald-400 mt-1">815,09 €</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400">Training diese Woche</div>
+            <div id="homeTraining" class="text-xl font-bold tabular mt-1">0 / 5</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400">Offene Fokus-Punkte</div>
+            <div id="homeTasksOpen" class="text-xl font-bold tabular mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+            <h2 class="text-base font-bold">Tages-Prioritäten</h2>
+            <div class="flex gap-2">
+              <input id="todayTaskInput" type="text" placeholder="Neue Priorität für heute..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+              <button data-add="todayTasks" data-input="todayTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">+</button>
+            </div>
+            <div id="list-todayTasks" class="space-y-2 text-sm"></div>
+          </div>
+
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+            <h2 class="text-base font-bold">Nächste Meilensteine</h2>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="eventTitleInput" type="text" placeholder="z. B. Indoor-Lauf 2027" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+              <input id="eventDateInput" type="date" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+              <button id="addEventBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">+</button>
+            </div>
+            <div id="list-events" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FINANZEN (PRIVAT) -->
+      <section id="tab-finance" class="tab-panel hidden space-y-5">
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-bold tracking-tight">Finanz-Übersicht</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Privatkonto 30707559 · alle Konten manuell pflegbar</p>
+            <h1 class="text-2xl font-bold tracking-tight">Finanzen (Privat)</h1>
+            <p class="text-xs text-slate-500">Nur Konto 30707559 · ohne Gemeinschaftskonto</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="toggleAccountsEditor" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-xs font-medium transition">
-              Kontostände bearbeiten
-            </button>
-            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer transition">
-              CSV importieren
-              <input id="csvInputTop" type="file" accept=".csv" class="hidden" />
-            </label>
-            <label class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#12171D] border border-slate-200 dark:border-[#242E3A] text-xs font-medium cursor-pointer hover:border-emerald-500/40">
-              PDF importieren
-              <input id="pdfInputTop" type="file" accept=".pdf,.csv" class="hidden" />
+          <div class="flex flex-wrap gap-2">
+            <button id="toggleAccountsEditor" class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-300 text-xs font-medium">Kontostände bearbeiten</button>
+            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer">
+              CSV / PDF <input id="txFileInput" type="file" accept=".csv,.pdf" class="hidden" />
             </label>
           </div>
         </header>
 
-        <!-- Manuelle Kontostände für alle Konten -->
-        <section id="accountsEditor" class="hidden bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold">Kontostände manuell eingeben</h2>
-              <p class="text-xs text-slate-400">Wird lokal im Browser gespeichert und berechnet Gesamtsumme & Folgemonat-Prognose neu.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="resetAccountsBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#242E3A] text-xs text-slate-400 hover:text-white">Reset</button>
-              <button id="saveAccountsBtn" type="button" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Speichern</button>
-            </div>
+        <div id="accountsEditor" class="hidden bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Kontostände manuell pflegen (synchronisiert)</h2>
+            <button id="saveAccountsBtn" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Speichern</button>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
-            <label class="space-y-1">
-              <span class="text-slate-400">Girokonto 30707559 (€)</span>
-              <input id="accGiro" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-slate-400">Sparkonto Rücklagen (€)</span>
-              <input id="accSavings" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-slate-400">Trade Republic Cash / Karte (€)</span>
-              <input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-slate-400">ETF-Depotwert (€, separat)</span>
-              <input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
-            </label>
+            <label class="space-y-1"><span class="text-slate-400">Girokonto 30707559 (€)</span><input id="accGiro" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Sparkonto Rücklagen (€)</span><input id="accSavings" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Trade Republic Cash (€)</span><input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">ETF-Depotwert (€, separat)</span><input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
           </div>
-        </section>
-
-        <!-- 1. Reihe: 4 klare Hauptzahlen -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400">Kontostand (Giro)</div>
-            <div id="kpiBalance" class="text-2xl font-bold tabular mt-2">16,69 €</div>
-            <div class="text-xs text-slate-500 mt-1">Konto 30707559</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-[#1B222A]">
+            <label class="space-y-1"><span class="text-slate-400">Einkommen / Monat (€)</span><input id="budIncome" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Fixkosten + TR / Monat (€)</span><input id="budFixed" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">ETF-Sparplan / Monat (€)</span><input id="budEtfM" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
           </div>
+        </div>
 
-          <div class="bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5">
-            <div class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Verfügbare Gesamtsumme</div>
-            <div id="kpiAvailableTotal" class="text-2xl font-bold tabular text-sky-400 mt-2">515,89 €</div>
-            <div id="kpiAvailableSub" class="text-xs text-slate-500 mt-1 truncate">Giro + Sparkonto + TR</div>
-          </div>
-
-          <div class="bg-white dark:bg-[#0D1116] border border-emerald-500/35 rounded-2xl p-5">
-            <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Monatl. Überschuss</div>
-            <div id="kpiSurplus" class="text-2xl font-bold tabular text-emerald-400 mt-2">599,20 €</div>
-            <div id="kpiSurplusSub" class="text-xs text-slate-500 mt-1">300 € ETF · 299,20 € Rücklage</div>
-          </div>
-
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5">
-            <div id="forecastTitle" class="text-[11px] uppercase tracking-wider text-slate-400">Prognose Folgemonat</div>
-            <div id="fcEndBalance" class="text-2xl font-bold tabular mt-2">815,09 €</div>
-            <div id="forecastNote" class="text-xs text-slate-500 mt-1 truncate">Nach Fixkosten, TR & ETF</div>
-          </div>
-        </section>
-
-        <!-- 2. Reihe: Grafik (links) + Monats-Check (rechts) -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="lg:col-span-2 bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 flex flex-col">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="text-base font-bold">Ausgabenverteilung</h2>
-                <p id="chartSubtitle" class="text-xs text-slate-500">Basis-Budget (Privatkonto)</p>
-              </div>
-              <select id="monthSelect" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="all">Basis-Budget</option>
-              </select>
-            </div>
-            <div class="h-[300px] flex-1"><canvas id="costChart"></canvas></div>
-          </div>
-
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold">Monats-Check</h2>
-                <span id="chartBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-medium">Basis</span>
-              </div>
-
-              <div class="space-y-2.5 text-sm">
-                <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]">
-                  <span class="text-slate-400">Einnahmen</span>
-                  <span id="mIn" class="font-semibold tabular text-emerald-400">2.484,00 €</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]">
-                  <span class="text-slate-400">Ausgaben</span>
-                  <span id="mOut" class="font-semibold tabular text-rose-400">1.884,80 €</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]">
-                  <span class="text-slate-400">Saldo</span>
-                  <span id="mNet" class="font-semibold tabular">+599,20 €</span>
-                </div>
-                <div class="flex justify-between py-2">
-                  <span class="text-slate-400">Größter Block</span>
-                  <span id="mTopCat" class="font-semibold tabular text-amber-400 text-right">Wohnen (800 €)</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="coachBox" class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] text-xs leading-relaxed text-slate-400">
-              Importiere oben eine CSV oder PDF, um deinen echten Monats-Check mit konkretem Hinweis zu sehen.
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Reihe: Konten-Leiste -->
-        <section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Privates Girokonto</div>
-            <div id="walletGiro" class="text-lg font-bold tabular mt-1">16,69 €</div>
+            <div class="text-[11px] text-slate-400">Giro 30707559</div>
+            <div id="kpiGiro" class="text-xl font-bold tabular mt-1">16,69 €</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-4">
+            <div class="text-[11px] text-sky-400 font-semibold">Verfügbar gesamt</div>
+            <div id="kpiAvailable" class="text-xl font-bold tabular text-sky-400 mt-1">515,89 €</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-emerald-500/35 rounded-2xl p-4">
+            <div class="text-[11px] text-emerald-400 font-semibold">Monatl. Überschuss</div>
+            <div id="kpiSurplus" class="text-xl font-bold tabular text-emerald-400 mt-1">599,20 €</div>
           </div>
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Sparkonto (Rücklagen)</div>
-            <div id="walletSavings" class="text-lg font-bold tabular text-indigo-400 mt-1">299,20 €</div>
+            <div id="forecastLabel" class="text-[11px] text-slate-400">Prognose Folgemonat</div>
+            <div id="kpiForecast" class="text-xl font-bold tabular mt-1">815,09 €</div>
           </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">ETF-Depot (separat)</div>
-            <div id="walletEtf" class="text-lg font-bold tabular text-emerald-400 mt-1">0,00 €</div>
-          </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Trade Republic Cash</div>
-            <div id="walletTr" class="text-lg font-bold tabular mt-1">200,00 €</div>
-          </div>
-        </section>
-      </div>
+        </div>
 
-      <!-- TAB: BUCHUNGEN & IMPORT -->
-      <div id="tab-import" class="hidden space-y-5">
-        <section class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold">Buchungen & Datei-Import</h2>
-              <p class="text-xs text-slate-500">Alles bleibt lokal in deinem Browser (kein Server-Upload).</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold">Ausgabenverteilung</h2>
+              <span id="chartBadge" class="text-[11px] text-emerald-400">Basis</span>
             </div>
-            <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer">
-              CSV auswählen <input id="csvInput" type="file" accept=".csv" class="hidden" />
-            </label>
+            <div class="h-[260px]"><canvas id="costChart"></canvas></div>
           </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-3 text-sm">
+            <h2 class="text-base font-bold">Deine Konten</h2>
+            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Girokonto</span><span id="wGiro" class="font-semibold tabular">16,69 €</span></div>
+            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Sparkonto</span><span id="wSavings" class="font-semibold tabular text-indigo-400">299,20 €</span></div>
+            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Trade Republic Cash</span><span id="wTr" class="font-semibold tabular">200,00 €</span></div>
+            <div class="flex justify-between py-2"><span class="text-slate-400">ETF-Depot (separat)</span><span id="wEtf" class="font-semibold tabular text-emerald-400">0,00 €</span></div>
+          </div>
+        </div>
 
-          <label id="dropZone" class="block border border-dashed border-slate-300 dark:border-[#28323E] hover:border-emerald-500/50 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/50 dark:bg-[#0A0D11]">
-            <input id="pdfInput" type="file" accept=".pdf,.csv" class="hidden" />
-            <div class="text-xs font-semibold">Kontoauszug-PDF oder CSV hier ablegen oder klicken</div>
-            <div class="text-[11px] text-slate-500 mt-1">Filtert interne Transfers und Rückgaben automatisch</div>
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-3">
+          <h2 class="text-base font-bold">Schulden & Steuer 2026</h2>
+          <div class="flex gap-2">
+            <input id="debtTaskInput" type="text" placeholder="Position hinzufügen (z. B. Bank11 prüfen)..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="debts" data-input="debtTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
+          </div>
+          <div id="list-debts" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRAINING -->
+      <section id="tab-training" class="tab-panel hidden space-y-5">
+        <header>
+          <h1 class="text-2xl font-bold tracking-tight">Training & Gesundheit</h1>
+          <p class="text-xs text-slate-500">Wochenplan & aktuelle Kernwerte</p>
+        </header>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <label class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4 space-y-1">
+            <span class="text-slate-400">Gewicht (kg)</span>
+            <input id="mWeight" type="number" step="0.1" class="metrics-input w-full bg-transparent text-lg font-bold tabular focus:outline-none" placeholder="69.0" />
           </label>
-
-          <div id="parsedBox" class="hidden space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="parsedSummary" class="text-xs text-emerald-400 font-medium">0 Buchungen</span>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-                <input id="hideTransfers" type="checkbox" checked class="rounded accent-emerald-500" /> Interne Transfers ausblenden
-              </label>
-            </div>
-            <div class="overflow-x-auto max-h-[460px] overflow-y-auto border border-slate-200 dark:border-[#1B222A] rounded-xl">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-50 dark:bg-[#12171E] text-slate-400 sticky top-0">
-                  <tr>
-                    <th class="px-4 py-2.5">Datum</th>
-                    <th class="px-4 py-2.5">Verwendungszweck</th>
-                    <th class="px-4 py-2.5">Kategorie</th>
-                    <th class="px-4 py-2.5 text-right">Betrag</th>
-                  </tr>
-                </thead>
-                <tbody id="txBody" class="divide-y divide-slate-100 dark:divide-[#171D24]"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- TAB: SCHULDEN & STEUER -->
-      <div id="tab-tax" class="hidden space-y-5">
-        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold">Schulden & Steuer-Checkliste 2026</h2>
-              <p class="text-xs text-slate-500">Haken werden lokal im Browser gespeichert.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold tabular">
-                <span id="debtDoneCount">0</span> / <span id="debtTotalCount">0</span> erledigt
-              </span>
-              <button id="resetDebtsBtn" class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-[#242E3A] text-slate-400 hover:text-white">Reset</button>
-            </div>
-          </div>
-
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
-            <div id="debtProgressBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
-          </div>
-
-          <div class="space-y-2 text-sm">
-            <label class="debt-item flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] cursor-pointer">
-              <span class="flex items-center gap-3"><input type="checkbox" data-id="bank11" class="debt-cb w-4 h-4 accent-emerald-500" /><span class="debt-title font-medium">Bank11 Teilzahlung prüfen</span></span>
-              <span class="tabular text-xs font-semibold text-amber-400">394,64 €/M</span>
-            </label>
-            <label class="debt-item flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] cursor-pointer">
-              <span class="flex items-center gap-3"><input type="checkbox" data-id="consors" class="debt-cb w-4 h-4 accent-emerald-500" /><span class="debt-title font-medium">Consors Finanz Restschuld prüfen</span></span>
-              <span class="tabular text-xs font-semibold text-amber-400">117,45 € / 227,45 €</span>
-            </label>
-            <label class="debt-item flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] cursor-pointer">
-              <span class="flex items-center gap-3"><input type="checkbox" data-id="iu_tuition" class="debt-cb w-4 h-4 accent-emerald-500" /><span class="debt-title font-medium">IU-Studiengebühren 2026 sammeln</span></span>
-              <span class="tabular text-xs font-semibold text-sky-400">344,00 €/M</span>
-            </label>
-            <label class="debt-item flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] cursor-pointer">
-              <span class="flex items-center gap-3"><input type="checkbox" data-id="freundin_2250" class="debt-cb w-4 h-4 accent-emerald-500" /><span class="debt-title font-medium">Rückzahlung an Freundin</span></span>
-              <span class="tabular text-xs font-semibold text-rose-400">2.250,00 €</span>
-            </label>
-            <label class="debt-item flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] cursor-pointer">
-              <span class="flex items-center gap-3"><input type="checkbox" data-id="tax_35a" class="debt-cb w-4 h-4 accent-emerald-500" /><span class="debt-title font-medium">Steuer § 35a EStG & Arbeitsmittel 2026</span></span>
-              <span class="tabular text-xs font-semibold text-slate-400">Nürnberg-Nord</span>
-            </label>
-          </div>
-
-          <div class="pt-3 border-t border-slate-200 dark:border-[#1B222A] space-y-2">
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="customDebtTitle" type="text" placeholder="Eigener Punkt..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
-              <input id="customDebtAmount" type="text" placeholder="Betrag (optional)" class="sm:w-40 px-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
-              <button id="addDebtBtn" class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white">Hinzufügen</button>
-            </div>
-            <div id="customDebtList" class="space-y-2 text-sm"></div>
-          </div>
+          <label class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4 space-y-1">
+            <span class="text-slate-400">Ruhepuls (bpm)</span>
+            <input id="mHr" type="number" class="metrics-input w-full bg-transparent text-lg font-bold tabular focus:outline-none" placeholder="46" />
+          </label>
+          <label class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4 space-y-1">
+            <span class="text-slate-400">VO2max</span>
+            <input id="mVo2" type="number" class="metrics-input w-full bg-transparent text-lg font-bold tabular focus:outline-none" placeholder="53" />
+          </label>
+          <label class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4 space-y-1">
+            <span class="text-slate-400">FTP (W/kg)</span>
+            <input id="mFtp" type="number" step="0.1" class="metrics-input w-full bg-transparent text-lg font-bold tabular focus:outline-none" placeholder="3.0" />
+          </label>
         </div>
-      </div>
 
-      <!-- TAB: ETF-SIMULATOR -->
-      <div id="tab-etf" class="hidden bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold">ETF-Simulator (10 Jahre)</h2>
-            <p class="text-xs text-slate-500">Sparrate 300 €/Monat</p>
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Wochenplan-Check</h2>
+            <button id="resetTrainingWeek" class="text-xs text-slate-400 hover:text-white">Woche zurücksetzen</button>
           </div>
-          <div class="flex items-center gap-3 text-xs">
-            <label>Rendite: <strong id="retVal" class="tabular">7,0 %</strong></label>
-            <input id="retSlider" type="range" min="3" max="11" step="0.5" value="7" class="accent-emerald-500" />
+          <div class="flex gap-2">
+            <input id="trainingTaskInput" type="text" placeholder="Einheit hinzufügen..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="training" data-input="trainingTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
           </div>
+          <div id="list-training" class="space-y-2 text-sm"></div>
         </div>
-        <div class="h-[360px]"><canvas id="etfChart"></canvas></div>
-      </div>
+      </section>
+
+      <!-- TAB 4: ARBEIT & EVENTS -->
+      <section id="tab-work" class="tab-panel hidden space-y-5">
+        <header>
+          <h1 class="text-2xl font-bold tracking-tight">Arbeit & Events</h1>
+          <p class="text-xs text-slate-500">Fahrrad XXL Fürth · Community Rides · uvex & GripGrab</p>
+        </header>
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <div class="flex gap-2">
+            <input id="workTaskInput" type="text" placeholder="Neue Aufgabe / Event-Punkt..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="work" data-input="workTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
+          </div>
+          <div id="list-work" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONTENT -->
+      <section id="tab-content" class="tab-panel hidden space-y-5">
+        <header>
+          <h1 class="text-2xl font-bold tracking-tight">Content</h1>
+          <p class="text-xs text-slate-500">Project 27 (YouTube) · Instagram Reels</p>
+        </header>
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <div class="flex gap-2">
+            <input id="contentTaskInput" type="text" placeholder="Video-Idee, Schnitt oder Upload..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="content" data-input="contentTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
+          </div>
+          <div id="list-content" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: STUDIUM (IU) -->
+      <section id="tab-study" class="tab-panel hidden space-y-5">
+        <header>
+          <h1 class="text-2xl font-bold tracking-tight">Studium (IU)</h1>
+          <p class="text-xs text-slate-500">Sportmanagement · Module, Fristen & Lernblöcke</p>
+        </header>
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <div class="flex gap-2">
+            <input id="studyTaskInput" type="text" placeholder="Modul, Klausur oder Lernblock..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="study" data-input="studyTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
+          </div>
+          <div id="list-study" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
     </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B0E12]/95 backdrop-blur border-t border-slate-200 dark:border-[#1B222A] pb-safe">
+      <div class="grid grid-cols-6 text-[10px]">
+        <button data-tab="today" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">⚡</span>Heute</button>
+        <button data-tab="finance" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">💶</span>Geld</button>
+        <button data-tab="training" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🚴</span>Sport</button>
+        <button data-tab="work" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🏪</span>Job</button>
+        <button data-tab="content" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🎬</span>Video</button>
+        <button data-tab="study" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🎓</span>Uni</button>
+      </div>
+    </nav>
   </div>
 
-  <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(n);
-    const monthNames = {'01':'Januar','02':'Februar','03':'März','04':'April','05':'Mai','06':'Juni','07':'Juli','08':'August','09':'September','10':'Oktober','11':'November','12':'Dezember'};
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    document.getElementById('themeBtn').addEventListener('click', () => {
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2RDUy52xXMy1aGvU_ypibHIXGf6qrDnI",
+      authDomain: "live-handler.firebaseapp.com",
+      projectId: "live-handler",
+      storageBucket: "live-handler.firebasestorage.app",
+      messagingSenderId: "963377948082",
+      appId: "1:963377948082:web:4989ac981d2c2c238eb0ab",
+      measurementId: "G-XGQ3209XT2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
+    const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+    const defaultState = {
+      accounts: { giro: 16.69, savings: 299.20, tr: 200.00, etf: 0 },
+      budget: { income: 2484.00, fixed: 1884.80, etfMonthly: 300.00 },
+      metrics: { weight: '', hr: '', vo2: '', ftp: '' },
+      todayTasks: [{ id: 't1', text: '3 Tages-Prioritäten festlegen', done: false }],
+      events: [{ id: 'e1', title: 'Fahrrad XXL Indoor-Lauf 2027', date: '2027-02-07' }],
+      debts: [
+        { id: 'd1', text: 'Bank11 Teilzahlung prüfen (394,64 €/M)', done: false },
+        { id: 'd2', text: 'Consors Finanz Restschuld prüfen', done: false },
+        { id: 'd3', text: 'Rückzahlung an Freundin (2.250 €)', done: false },
+        { id: 'd4', text: 'Steuer 2026: IU-Gebühren & § 35a EStG sammeln', done: false }
+      ],
+      training: [
+        { id: 'tr1', text: 'Montag: VO2max-Intervalle (230–240 W)', done: false },
+        { id: 'tr2', text: 'Mittwoch: Kraft & Mobility', done: false },
+        { id: 'tr3', text: 'Donnerstag: Grundlage (3–5 h)', done: false },
+        { id: 'tr4', text: 'Schwimmen (Hallenbad Stadeln)', done: false },
+        { id: 'tr5', text: 'Sonntag: Lange Ausfahrt (3–5 h)', done: false }
+      ],
+      work: [
+        { id: 'w1', text: 'Flächenplanung & Dynamics 365 prüfen', done: false },
+        { id: 'w2', text: 'Community Ride / Event-Kalender 2027 abstimmen', done: false }
+      ],
+      content: [
+        { id: 'c1', text: 'Project 27: Nächstes Thema festlegen', done: false },
+        { id: 'c2', text: 'Instagram Reel schneiden & planen', done: false }
+      ],
+      study: [{ id: 's1', text: 'Aktuelles Modul an der IU weiterbearbeiten', done: false }]
+    };
+
+    let state = structuredClone(defaultState);
+    let userDocRef = null;
+    let unsubscribe = null;
+    let costChart = null;
+
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+    document.getElementById('themeBtn')?.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       document.getElementById('themeLabel').textContent = document.documentElement.classList.contains('dark') ? 'DARK' : 'LIGHT';
     });
 
-    const tabs = ['dashboard', 'import', 'tax', 'etf'];
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabs.forEach(t => document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== target));
-        document.querySelectorAll('.nav-btn').forEach(b => {
-          b.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left ' + (
-            b.dataset.tab === target
-              ? 'bg-emerald-500/12 text-emerald-400 border border-emerald-500/25'
-              : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D]'
-          );
-        });
+    function switchTab(target) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left ' + (
+          b.dataset.tab === target ? 'bg-emerald-500/12 text-emerald-400 border border-emerald-500/25' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#12171D]'
+        );
       });
+      document.querySelectorAll('.mob-btn').forEach(b => {
+        b.className = 'mob-btn py-2.5 flex flex-col items-center gap-0.5 ' + (b.dataset.tab === target ? 'text-emerald-400 font-semibold' : 'text-slate-400');
+      });
+    }
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    switchTab('today');
+
+    function setSyncLabel(text, colorClass) {
+      const a = document.getElementById('syncStatus');
+      const b = document.getElementById('syncStatusMobile');
+      if (a) { a.textContent = text; a.className = 'text-[10px] ' + colorClass; }
+      if (b) { b.textContent = text; b.className = 'md:hidden text-[11px] ' + colorClass; }
+    }
+
+    async function saveState() {
+      if (!userDocRef) return;
+      setSyncLabel('Speichert...', 'text-amber-400');
+      try {
+        await setDoc(userDocRef, { ...state, updatedAt: Date.now() }, { merge: true });
+        setSyncLabel('● Synchron', 'text-emerald-400');
+      } catch (e) {
+        setSyncLabel('! Offline', 'text-rose-400');
+      }
+    }
+
+    function renderChecklist(key) {
+      const box = document.getElementById('list-' + key);
+      if (!box) return;
+      const items = state[key] || [];
+      box.innerHTML = items.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733]">
+          <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+            <input type="checkbox" ${item.done ? 'checked' : ''} class="w-4 h-4 accent-emerald-500" data-toggle="${key}:${idx}" />
+            <span class="${item.done ? 'line-through text-slate-500' : ''}">${item.text}</span>
+          </label>
+          <button type="button" class="text-xs text-slate-400 hover:text-rose-400" data-del="${key}:${idx}">✕</button>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-toggle]').forEach(cb => cb.addEventListener('change', () => {
+        const [k, i] = cb.dataset.toggle.split(':');
+        state[k][Number(i)].done = cb.checked;
+        renderAll();
+        saveState();
+      }));
+      box.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        const [k, i] = btn.dataset.del.split(':');
+        state[k].splice(Number(i), 1);
+        renderAll();
+        saveState();
+      }));
+    }
+
+    function renderEvents() {
+      const box = document.getElementById('list-events');
+      if (!box) return;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      box.innerHTML = (state.events || []).map((ev, idx) => {
+        const target = ev.date ? new Date(ev.date + 'T00:00:00') : null;
+        const diffDays = target ? Math.ceil((target - now) / 86400000) : null;
+        const badge = diffDays === null ? '' : (diffDays >= 0 ? `in ${diffDays} T.` : 'vorbei');
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733]">
+            <div>
+              <div class="font-medium">${ev.title}</div>
+              <div class="text-[11px] text-slate-400">${ev.date || 'Kein Datum'}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${badge ? `<span class="text-xs font-semibold text-sky-400 tabular">${badge}</span>` : ''}
+              <button type="button" class="text-xs text-slate-400 hover:text-rose-400" data-delev="${idx}">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+      box.querySelectorAll('[data-delev]').forEach(btn => btn.addEventListener('click', () => {
+        state.events.splice(Number(btn.dataset.delev), 1);
+        renderEvents();
+        saveState();
+      }));
+    }
+
+    function renderCostChart() {
+      const canvas = document.getElementById('costChart');
+      if (!canvas) return;
+      if (costChart) costChart.destroy();
+      const b = state.budget || defaultState.budget;
+      const housing = 800;
+      const otherFixed = Math.max(0, (b.fixed || 0) - housing);
+      costChart = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Wohnen-Anteil', 'Restliche Fixkosten & TR', 'ETF-Sparplan'],
+          datasets: [{ data: [housing, otherFixed, b.etfMonthly || 0], backgroundColor: ['#10b981', '#6366f1', '#0ea5e9'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right' } } }
+      });
+    }
+
+    function renderAll() {
+      ['todayTasks', 'debts', 'training', 'work', 'content', 'study'].forEach(renderChecklist);
+      renderEvents();
+
+      const acc = state.accounts || defaultState.accounts;
+      const bud = state.budget || defaultState.budget;
+      const available = (Number(acc.giro) || 0) + (Number(acc.savings) || 0) + (Number(acc.tr) || 0);
+      const surplus = (Number(bud.income) || 0) - (Number(bud.fixed) || 0);
+      const forecast = available + surplus - (Number(bud.etfMonthly) || 0);
+
+      const next = new Date();
+      next.setMonth(next.getMonth() + 1);
+      const nextLabel = `Prognose ${monthNames[next.getMonth()]} ${next.getFullYear()}`;
+
+      document.getElementById('homeAvailable').textContent = fmt(available);
+      document.getElementById('homeForecast').textContent = fmt(forecast);
+      document.getElementById('kpiGiro').textContent = fmt(acc.giro);
+      document.getElementById('kpiAvailable').textContent = fmt(available);
+      document.getElementById('kpiSurplus').textContent = fmt(surplus);
+      document.getElementById('forecastLabel').textContent = nextLabel;
+      document.getElementById('kpiForecast').textContent = fmt(forecast);
+      document.getElementById('wGiro').textContent = fmt(acc.giro);
+      document.getElementById('wSavings').textContent = fmt(acc.savings);
+      document.getElementById('wTr').textContent = fmt(acc.tr);
+      document.getElementById('wEtf').textContent = fmt(acc.etf);
+
+      document.getElementById('accGiro').value = acc.giro ?? 0;
+      document.getElementById('accSavings').value = acc.savings ?? 0;
+      document.getElementById('accTr').value = acc.tr ?? 0;
+      document.getElementById('accEtf').value = acc.etf ?? 0;
+      document.getElementById('budIncome').value = bud.income ?? 2484;
+      document.getElementById('budFixed').value = bud.fixed ?? 1884.8;
+      document.getElementById('budEtfM').value = bud.etfMonthly ?? 300;
+
+      const m = state.metrics || {};
+      document.getElementById('mWeight').value = m.weight ?? '';
+      document.getElementById('mHr').value = m.hr ?? '';
+      document.getElementById('mVo2').value = m.vo2 ?? '';
+      document.getElementById('mFtp').value = m.ftp ?? '';
+
+      const trDone = (state.training || []).filter(x => x.done).length;
+      const trTotal = (state.training || []).length;
+      document.getElementById('homeTraining').textContent = `${trDone} / ${trTotal}`;
+      const openTasks = (state.todayTasks || []).filter(x => !x.done).length;
+      document.getElementById('homeTasksOpen').textContent = String(openTasks);
+
+      renderCostChart();
+    }
+
+    document.querySelectorAll('.add-item-btn').forEach(btn => btn.addEventListener('click', () => {
+      const key = btn.dataset.add;
+      const input = document.getElementById(btn.dataset.input);
+      const val = input.value.trim();
+      if (!val) return;
+      state[key] = state[key] || [];
+      state[key].unshift({ id: Date.now().toString(), text: val, done: false });
+      input.value = '';
+      renderAll();
+      saveState();
+    }));
+
+    document.getElementById('addEventBtn')?.addEventListener('click', () => {
+      const title = document.getElementById('eventTitleInput').value.trim();
+      const date = document.getElementById('eventDateInput').value;
+      if (!title) return;
+      state.events = state.events || [];
+      state.events.push({ id: Date.now().toString(), title, date });
+      document.getElementById('eventTitleInput').value = '';
+      renderEvents();
+      saveState();
     });
 
-    let costChart;
-    function renderCostChart(labels, values, colors, subtitle, badge) {
-      if (costChart) costChart.destroy();
-      document.getElementById('chartSubtitle').textContent = subtitle;
-      document.getElementById('chartBadge').textContent = badge;
-      costChart = new Chart(document.getElementById('costChart').getContext('2d'), {
-        type: 'doughnut',
-        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 12, font: { size: 12 } } } } }
-      });
-    }
-
-    renderCostChart(
-      ['Wohnen-Anteil', 'Auto', 'Studium IU', 'TR-Karte', 'Versicherungen', 'Mobilfunk & Abos'],
-      [800, 394, 344, 200, 125.37, 21.43],
-      ['#10b981', '#6366f1', '#0ea5e9', '#8b5cf6', '#f59e0b', '#64748b'],
-      'Basis-Budget (Privatkonto)',
-      'Basis'
-    );
-
-    let etfChart;
-    function renderEtf() {
-      const r = parseFloat(document.getElementById('retSlider').value) / 100;
-      document.getElementById('retVal').textContent = (r * 100).toFixed(1).replace('.', ',') + ' %';
-      const labels = [], values = [], invested = [];
-      let val = 0, inv = 0;
-      for (let y = 1; y <= 10; y++) {
-        for (let m = 0; m < 12; m++) { val = (val + 300) * (1 + r / 12); inv += 300; }
-        labels.push('J' + y); values.push(Math.round(val)); invested.push(inv);
-      }
-      if (etfChart) etfChart.destroy();
-      etfChart = new Chart(document.getElementById('etfChart').getContext('2d'), {
-        type: 'line',
-        data: { labels, datasets: [{ label: 'Depotwert (€)', data: values, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.3 }, { label: 'Eingezahlt (€)', data: invested, borderColor: '#94a3b8', borderDash: [5,5], tension: 0.2 }] },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-    document.getElementById('retSlider').addEventListener('input', renderEtf);
-    renderEtf();
-
-    let baseConfig = null;
-    let manualAccounts = JSON.parse(localStorage.getItem('luca_manual_accounts') || 'null');
-
-    function getActiveAccounts() {
-      const income = Number(baseConfig?.budget?.monthlyIncome ?? 2484.0);
-      const fixed = Number(baseConfig?.budget?.monthlyFixed ?? 1884.8);
-      const etfMonthly = Number(baseConfig?.balances?.etfMonthly ?? 300.0);
-      const defaultSavings = Math.max(0, income - fixed - etfMonthly);
-      return {
-        giro: manualAccounts?.giro !== undefined ? Number(manualAccounts.giro) : Number(baseConfig?.balances?.giro ?? 16.69),
-        savings: manualAccounts?.savings !== undefined ? Number(manualAccounts.savings) : defaultSavings,
-        tr: manualAccounts?.tr !== undefined ? Number(manualAccounts.tr) : Number(baseConfig?.balances?.trCardBudget ?? 200.0),
-        etf: manualAccounts?.etf !== undefined ? Number(manualAccounts.etf) : 0
-      };
-    }
-
-    function applyDashboardNumbers() {
-      const acc = getActiveAccounts();
-      const income = Number(baseConfig?.budget?.monthlyIncome ?? 2484.0);
-      const fixed = Number(baseConfig?.budget?.monthlyFixed ?? 1884.8);
-      const etfMonthly = Number(baseConfig?.balances?.etfMonthly ?? 300.0);
-      const surplus = income - fixed;
-      const available = acc.giro + acc.savings + acc.tr;
-      const forecast = available + income - fixed - etfMonthly;
-
-      const now = new Date();
-      const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      const nextLabel = `${monthNames[String(next.getMonth() + 1).padStart(2, '0')]} ${next.getFullYear()}`;
-
-      document.getElementById('kpiBalance').textContent = fmt(acc.giro);
-      document.getElementById('walletGiro').textContent = fmt(acc.giro);
-      document.getElementById('walletSavings').textContent = fmt(acc.savings);
-      document.getElementById('walletEtf').textContent = fmt(acc.etf);
-      document.getElementById('walletTr').textContent = fmt(acc.tr);
-      document.getElementById('trBudgetLabel').textContent = fmt(acc.tr);
-
-      document.getElementById('kpiAvailableTotal').textContent = fmt(available);
-      document.getElementById('kpiAvailableSub').textContent = `${fmt(acc.giro)} + ${fmt(acc.savings)} + ${fmt(acc.tr)}`;
-      document.getElementById('kpiSurplus').textContent = fmt(surplus);
-      document.getElementById('kpiSurplusSub').textContent = `${fmt(etfMonthly)} ETF · ${fmt(Math.max(0, surplus - etfMonthly))} Plan-Rücklage`;
-      document.getElementById('forecastTitle').textContent = `Prognose ${nextLabel}`;
-      document.getElementById('fcEndBalance').textContent = fmt(forecast);
-
-      document.getElementById('accGiro').value = acc.giro;
-      document.getElementById('accSavings').value = acc.savings;
-      document.getElementById('accTr').value = acc.tr;
-      document.getElementById('accEtf').value = acc.etf;
-    }
-
     document.getElementById('toggleAccountsEditor')?.addEventListener('click', () => {
-      document.getElementById('accountsEditor')?.classList.toggle('hidden');
+      document.getElementById('accountsEditor').classList.toggle('hidden');
     });
 
     document.getElementById('saveAccountsBtn')?.addEventListener('click', () => {
-      manualAccounts = {
+      state.accounts = {
         giro: parseFloat(document.getElementById('accGiro').value) || 0,
         savings: parseFloat(document.getElementById('accSavings').value) || 0,
         tr: parseFloat(document.getElementById('accTr').value) || 0,
         etf: parseFloat(document.getElementById('accEtf').value) || 0
       };
-      localStorage.setItem('luca_manual_accounts', JSON.stringify(manualAccounts));
-      applyDashboardNumbers();
-      document.getElementById('accountsEditor')?.classList.add('hidden');
-    });
-
-    document.getElementById('resetAccountsBtn')?.addEventListener('click', () => {
-      manualAccounts = null;
-      localStorage.removeItem('luca_manual_accounts');
-      applyDashboardNumbers();
-    });
-
-    let parsedTx = JSON.parse(localStorage.getItem('luca_privat_app_tx') || '[]');
-    const getMonthKey = d => { const m = String(d || '').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m ? `${m[3]}-${m[2]}` : 'Unbekannt'; };
-    const formatMonthLabel = k => { if (k === 'all') return 'Alle Monate'; const [y, m] = k.split('-'); return `${monthNames[m] || m} ${y}`; };
-
-    function classify(text, amt) {
-      const z = text.toUpperCase();
-      if (z.includes('46996887') || z.includes('MIETE')) return { cat: 'Wohnen-Anteil', isTransfer: true };
-      if (z.includes('LU593442040004034736') || z.includes('MASTERCARD') || z.includes('KONTOÜBERTRAG')) return { cat: 'Transfer', isTransfer: true };
-      if (z.includes('LASTSCHRIFT-RÜCKGABE') || z.includes('STORNO')) return { cat: 'Storno', isTransfer: true };
-      if (amt > 0 && (z.includes('GEHALTSGUTSCHRIFT') || z.includes('FAHRRAD XXL'))) return { cat: 'Gehalt', isTransfer: false };
-      if (amt > 0 && z.includes('KINDERGELD')) return { cat: 'Kindergeld', isTransfer: false };
-      if (z.includes('IU INTERNATIONALE')) return { cat: 'Studium (IU)', isTransfer: false };
-      if (z.includes('BANK11') || z.includes('CONSORS')) return { cat: 'Kredite', isTransfer: false };
-      if (z.includes('ALLIANZ') || z.includes('DEBEKA') || z.includes('GETSAFE')) return { cat: 'Versicherungen', isTransfer: false };
-      if (z.includes('FREENET')) return { cat: 'Mobilfunk', isTransfer: false };
-      if (z.includes('TRADE REPUBLIC')) return { cat: 'Trade Republic', isTransfer: false };
-      if (z.includes('AVIA') || z.includes('ESSO') || z.includes('SHELL') || z.includes('AGIP') || z.includes('HEM ')) return { cat: 'Auto & Tanken', isTransfer: false };
-      if (z.includes('AMAZON') || z.includes('PAYPAL') || z.includes('APPLE.COM') || z.includes('STEAM')) return { cat: 'Online & Abos', isTransfer: false };
-      if (z.includes('ALDI') || z.includes('REWE') || z.includes('LIDL') || z.includes('BECK') || z.includes('WOLT')) return { cat: 'Alltag & Essen', isTransfer: false };
-      return { cat: amt >= 0 ? 'Einnahme' : 'Sonstiges', isTransfer: false };
-    }
-
-    function updateMonthInsights() {
-      if (!parsedTx.length) return;
-      const selMonth = document.getElementById('monthSelect').value;
-      const hide = document.getElementById('hideTransfers').checked;
-      const subset = parsedTx.filter(t => !(hide && t.isTransfer) && (selMonth === 'all' || getMonthKey(t.date) === selMonth));
-
-      let mIn = 0, mOut = 0;
-      const catMap = {};
-      subset.forEach(t => { if (t.amount >= 0) mIn += t.amount; else { mOut += Math.abs(t.amount); catMap[t.cat] = (catMap[t.cat] || 0) + Math.abs(t.amount); } });
-
-      const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
-      const top = entries[0];
-      document.getElementById('mIn').textContent = fmt(mIn);
-      document.getElementById('mOut').textContent = fmt(mOut);
-      document.getElementById('mNet').textContent = fmt(mIn - mOut);
-      document.getElementById('mNet').className = 'font-semibold tabular ' + ((mIn - mOut) >= 0 ? 'text-emerald-400' : 'text-rose-400');
-      document.getElementById('mTopCat').textContent = top ? `${top[0]} (${fmt(top[1])})` : '—';
-      document.getElementById('coachBox').innerHTML = top
-        ? `Größter Block im <strong>${formatMonthLabel(selMonth)}</strong>: <strong>${top[0]} (${fmt(top[1])})</strong>. Saldo: <strong>${fmt(mIn - mOut)}</strong>.`
-        : 'Keine Ausgaben in dieser Auswahl.';
-
-      if (entries.length) {
-        const colors = ['#10b981', '#6366f1', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
-        renderCostChart(entries.map(e => e[0]), entries.map(e => Number(e[1].toFixed(2))), entries.map((_, i) => colors[i % colors.length]), `Echte Ausgaben · ${formatMonthLabel(selMonth)}`, formatMonthLabel(selMonth));
-      }
-    }
-
-    function renderTx() {
-      if (!parsedTx.length) return;
-      document.getElementById('parsedBox').classList.remove('hidden');
-      const hide = document.getElementById('hideTransfers').checked;
-      const visible = parsedTx.filter(t => !(hide && t.isTransfer));
-      document.getElementById('parsedSummary').textContent = `${visible.length} sichtbare Buchungen`;
-
-      let trTotal = 0;
-      parsedTx.forEach(t => { if (t.cat === 'Trade Republic' && t.amount < 0) trTotal += Math.abs(t.amount); });
-      const trBudget = getActiveAccounts().tr || 200;
-      const pct = Math.min(100, Math.round((trTotal / trBudget) * 100));
-      document.getElementById('trSpent').textContent = fmt(trTotal);
-      document.getElementById('trPct').textContent = pct + ' %';
-      document.getElementById('trBar').style.width = pct + '%';
-
-      document.getElementById('txBody').innerHTML = visible.slice(0, 250).map(t => `
-        <tr>
-          <td class="px-4 py-2 tabular text-slate-400 whitespace-nowrap">${t.date}</td>
-          <td class="px-4 py-2 max-w-[380px] truncate">${t.text}</td>
-          <td class="px-4 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-200">${t.cat}</span></td>
-          <td class="px-4 py-2 text-right tabular font-semibold whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-slate-100'}">${fmt(t.amount)}</td>
-        </tr>`).join('');
-
-      const sel = document.getElementById('monthSelect');
-      const months = [...new Set(parsedTx.map(t => getMonthKey(t.date)).filter(k => k !== 'Unbekannt'))].sort().reverse();
-      sel.innerHTML = months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('') + '<option value="all">Alle Monate</option>';
-      updateMonthInsights();
-    }
-
-    document.getElementById('hideTransfers').addEventListener('change', renderTx);
-    document.getElementById('monthSelect').addEventListener('change', updateMonthInsights);
-
-    function handleCsvFile(file) {
-      const r = new FileReader();
-      r.onload = ev => {
-        const buf = ev.target.result, v = new Uint8Array(buf);
-        let text = (v[0] === 0xFF && v[1] === 0xFE) ? new TextDecoder('utf-16le').decode(buf) : new TextDecoder('utf-8').decode(buf);
-        const items = [];
-        for (const line of text.split(/\r?\n/).slice(1)) {
-          const c = line.split(';');
-          if (c.length < 5) continue;
-          const amount = parseFloat((c[4] || '0').trim().replace(/\./g, '').replace(',', '.'));
-          if (isNaN(amount)) continue;
-          const cl = classify((c[3] || '').replace(/\s+/g, ' ').trim(), amount);
-          items.push({ date: (c[1] || '').trim(), text: (c[3] || '').replace(/\s+/g, ' ').trim(), amount, cat: cl.cat, isTransfer: cl.isTransfer });
-        }
-        parsedTx = items;
-        localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx));
-        renderTx();
+      state.budget = {
+        income: parseFloat(document.getElementById('budIncome').value) || 0,
+        fixed: parseFloat(document.getElementById('budFixed').value) || 0,
+        etfMonthly: parseFloat(document.getElementById('budEtfM').value) || 0
       };
-      r.readAsArrayBuffer(file);
-    }
+      document.getElementById('accountsEditor').classList.add('hidden');
+      renderAll();
+      saveState();
+    });
 
-    async function handlePdfFile(file) {
-      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      const items = [];
-      for (let p = 1; p <= pdf.numPages; p++) {
-        const line = (await (await pdf.getPage(p)).getTextContent()).items.map(i => i.str).join(' ');
-        for (const m of line.matchAll(/(\d{2}\.\d{2}\.\d{4})\s+(.+?)\s+(-?\d{1,3}(?:\.\d{3})*,\d{2})\s*EUR/g)) {
-          const amount = parseFloat(m[3].replace(/\./g, '').replace(',', '.'));
-          const cl = classify(m[2].trim(), amount);
-          items.push({ date: m[1], text: m[2].trim(), amount, cat: cl.cat, isTransfer: cl.isTransfer });
+    document.querySelectorAll('.metrics-input').forEach(inp => inp.addEventListener('change', () => {
+      state.metrics = {
+        weight: document.getElementById('mWeight').value,
+        hr: document.getElementById('mHr').value,
+        vo2: document.getElementById('mVo2').value,
+        ftp: document.getElementById('mFtp').value
+      };
+      saveState();
+    }));
+
+    document.getElementById('resetTrainingWeek')?.addEventListener('click', () => {
+      (state.training || []).forEach(t => t.done = false);
+      renderAll();
+      saveState();
+    });
+
+    document.getElementById('txFileInput')?.addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (f.name.toLowerCase().endsWith('.csv')) {
+        const txt = await f.text();
+        const lines = txt.split(/\r?\n/).slice(1);
+        const last = lines.map(l => l.split(';')).find(c => c.length >= 6 && c[5]);
+        if (last) {
+          const bal = parseFloat(last[5].trim().replace(/\./g, '').replace(',', '.'));
+          if (!isNaN(bal)) { state.accounts.giro = bal; renderAll(); saveState(); }
         }
       }
-      if (items.length) { parsedTx = items; localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx)); renderTx(); }
-    }
-
-    ['csvInput', 'csvInputTop'].forEach(id => document.getElementById(id)?.addEventListener('change', e => { if (e.target.files[0]) handleCsvFile(e.target.files[0]); e.target.value = ''; }));
-    ['pdfInput', 'pdfInputTop'].forEach(id => document.getElementById(id)?.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.name.toLowerCase().endsWith('.csv') ? handleCsvFile(f) : handlePdfFile(f); e.target.value = ''; }));
-
-    const dz = document.getElementById('dropZone');
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-emerald-500'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('border-emerald-500'));
-    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('border-emerald-500'); const f = e.dataTransfer.files[0]; if (f) f.name.toLowerCase().endsWith('.csv') ? handleCsvFile(f) : handlePdfFile(f); });
-
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ konto: '30707559', accounts: getActiveAccounts(), transactions: parsedTx }, null, 2)], { type: 'application/json' }));
-      a.download = 'privat_30707559_backup.json';
-      a.click();
-    });
-    document.getElementById('jsonImport').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        const d = JSON.parse(ev.target.result);
-        if (d.accounts) { manualAccounts = d.accounts; localStorage.setItem('luca_manual_accounts', JSON.stringify(manualAccounts)); applyDashboardNumbers(); }
-        if (Array.isArray(d.transactions)) { parsedTx = d.transactions; localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx)); renderTx(); }
-      };
-      r.readAsText(f);
+      e.target.value = '';
     });
 
-    let debtState = JSON.parse(localStorage.getItem('luca_debt_state') || '{}');
-    let customDebts = JSON.parse(localStorage.getItem('luca_custom_debts') || '[]');
-    function renderCustomDebts() {
-      const box = document.getElementById('customDebtList');
-      box.innerHTML = customDebts.map((item, idx) => `
-        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733]">
-          <span class="flex items-center gap-3"><input type="checkbox" data-id="${item.id}" class="debt-cb w-4 h-4 accent-emerald-500" ${debtState[item.id] ? 'checked' : ''} /><span class="debt-title">${item.title}</span></span>
-          <span class="flex items-center gap-2">${item.amount ? `<span class="tabular text-xs font-semibold text-amber-400">${item.amount}</span>` : ''}<button type="button" data-del="${idx}" class="text-xs text-rose-400">✕</button></span>
-        </div>`).join('');
-      box.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => { customDebts.splice(Number(btn.dataset.del), 1); localStorage.setItem('luca_custom_debts', JSON.stringify(customDebts)); renderCustomDebts(); syncDebtCheckboxes(); }));
-    }
-    function syncDebtCheckboxes() {
-      const cbs = document.querySelectorAll('.debt-cb');
-      let done = 0;
-      cbs.forEach(cb => {
-        cb.checked = !!debtState[cb.dataset.id];
-        if (cb.checked) done++;
-        cb.closest('label, div')?.querySelector('.debt-title')?.classList.toggle('line-through', cb.checked);
-        cb.onchange = () => { debtState[cb.dataset.id] = cb.checked; localStorage.setItem('luca_debt_state', JSON.stringify(debtState)); syncDebtCheckboxes(); };
-      });
-      document.getElementById('debtDoneCount').textContent = done;
-      document.getElementById('debtTotalCount').textContent = cbs.length;
-      document.getElementById('debtProgressBar').style.width = cbs.length ? Math.round((done / cbs.length) * 100) + '%' : '0%';
-    }
-    document.getElementById('addDebtBtn')?.addEventListener('click', () => {
-      const t = document.getElementById('customDebtTitle').value.trim(); if (!t) return;
-      customDebts.push({ id: 'c_' + Date.now(), title: t, amount: document.getElementById('customDebtAmount').value.trim() });
-      localStorage.setItem('luca_custom_debts', JSON.stringify(customDebts));
-      document.getElementById('customDebtTitle').value = ''; document.getElementById('customDebtAmount').value = '';
-      renderCustomDebts(); syncDebtCheckboxes();
-    });
-    document.getElementById('resetDebtsBtn')?.addEventListener('click', () => { debtState = {}; localStorage.setItem('luca_debt_state', JSON.stringify(debtState)); syncDebtCheckboxes(); });
-    renderCustomDebts(); syncDebtCheckboxes();
-
-    (async () => {
+    // Auth & Realtime Firestore Sync
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = document.getElementById('authError');
+      err.classList.add('hidden');
       try {
-        const res = await fetch('./config.json', { cache: 'no-store' });
-        if (res.ok) baseConfig = await res.json();
-      } catch (_) {}
-      applyDashboardNumbers();
-      if (Array.isArray(baseConfig?.budget?.defaultChart) && !parsedTx.length) {
-        renderCostChart(
-          baseConfig.budget.defaultChart.map(c => c.label),
-          baseConfig.budget.defaultChart.map(c => c.value),
-          baseConfig.budget.defaultChart.map(c => c.color),
-          'Basis-Budget (aus config.json)',
-          'Basis'
-        );
+        await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPass').value);
+      } catch (ex) {
+        err.textContent = 'Login fehlgeschlagen. E-Mail und Passwort prüfen.';
+        err.classList.remove('hidden');
       }
-      if (parsedTx.length) renderTx();
-    })();
+    });
+
+    document.getElementById('logoutBtn')?.addEventListener('click', () => signOut(auth));
+
+    onAuthStateChanged(auth, user => {
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      if (!user) {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+        return;
+      }
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+
+      userDocRef = doc(db, 'users', user.uid, 'dashboard', 'state');
+      unsubscribe = onSnapshot(userDocRef, snap => {
+        if (snap.exists()) {
+          state = { ...structuredClone(defaultState), ...snap.data() };
+        } else {
+          setDoc(userDocRef, state);
+        }
+        renderAll();
+        setSyncLabel('● Synchron', 'text-emerald-400');
+      });
+    });
   </script>
 </body>
 </html>
