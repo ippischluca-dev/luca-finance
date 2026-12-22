@@ -51,7 +51,7 @@
           <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#1B222A] overflow-hidden">
             <div id="trBar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
           </div>
-          <div class="text-[11px] text-slate-500 tabular"><span id="trSpent">0,00 €</span> / 200,00 €</div>
+          <div class="text-[11px] text-slate-500 tabular"><span id="trSpent">0,00 €</span> / <span id="trBudgetLabel">200,00 €</span></div>
         </div>
       </div>
 
@@ -74,13 +74,15 @@
 
       <!-- TAB: ÜBERSICHT -->
       <div id="tab-dashboard" class="space-y-6">
-        <!-- Kopfbereich -->
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-2xl font-bold tracking-tight">Finanz-Übersicht</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Privatkonto 30707559 · alles Wichtige auf einen Blick</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Privatkonto 30707559 · alle Konten manuell pflegbar</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleAccountsEditor" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-xs font-medium transition">
+              Kontostände bearbeiten
+            </button>
             <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer transition">
               CSV importieren
               <input id="csvInputTop" type="file" accept=".csv" class="hidden" />
@@ -91,6 +93,39 @@
             </label>
           </div>
         </header>
+
+        <!-- Manuelle Kontostände für alle Konten -->
+        <section id="accountsEditor" class="hidden bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">Kontostände manuell eingeben</h2>
+              <p class="text-xs text-slate-400">Wird lokal im Browser gespeichert und berechnet Gesamtsumme & Folgemonat-Prognose neu.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="resetAccountsBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#242E3A] text-xs text-slate-400 hover:text-white">Reset</button>
+              <button id="saveAccountsBtn" type="button" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Speichern</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400">Girokonto 30707559 (€)</span>
+              <input id="accGiro" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Sparkonto Rücklagen (€)</span>
+              <input id="accSavings" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Trade Republic Cash / Karte (€)</span>
+              <input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">ETF-Depotwert (€, separat)</span>
+              <input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" />
+            </label>
+          </div>
+        </section>
 
         <!-- 1. Reihe: 4 klare Hauptzahlen -->
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -103,7 +138,7 @@
           <div class="bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5">
             <div class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Verfügbare Gesamtsumme</div>
             <div id="kpiAvailableTotal" class="text-2xl font-bold tabular text-sky-400 mt-2">515,89 €</div>
-            <div id="kpiAvailableSub" class="text-xs text-slate-500 mt-1 truncate">Giro + Rücklage + TR</div>
+            <div id="kpiAvailableSub" class="text-xs text-slate-500 mt-1 truncate">Giro + Sparkonto + TR</div>
           </div>
 
           <div class="bg-white dark:bg-[#0D1116] border border-emerald-500/35 rounded-2xl p-5">
@@ -121,7 +156,6 @@
 
         <!-- 2. Reihe: Grafik (links) + Monats-Check (rechts) -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Grafik -->
           <div class="lg:col-span-2 bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 flex flex-col">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
@@ -135,7 +169,6 @@
             <div class="h-[300px] flex-1"><canvas id="costChart"></canvas></div>
           </div>
 
-          <!-- Kompakter Monats-Check -->
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-6 flex flex-col justify-between space-y-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -169,22 +202,22 @@
           </div>
         </section>
 
-        <!-- 3. Reihe: Ruhige Konten-Leiste -->
+        <!-- 3. Reihe: Konten-Leiste -->
         <section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
             <div class="text-[11px] text-slate-400">Privates Girokonto</div>
             <div id="walletGiro" class="text-lg font-bold tabular mt-1">16,69 €</div>
           </div>
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Sparkonto (monatl. Rücklage)</div>
-            <div id="walletSavings" class="text-lg font-bold tabular text-indigo-400 mt-1">+299,20 €</div>
+            <div class="text-[11px] text-slate-400">Sparkonto (Rücklagen)</div>
+            <div id="walletSavings" class="text-lg font-bold tabular text-indigo-400 mt-1">299,20 €</div>
           </div>
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">ETF-Sparplan / Monat</div>
-            <div id="walletEtf" class="text-lg font-bold tabular text-emerald-400 mt-1">300,00 €</div>
+            <div class="text-[11px] text-slate-400">ETF-Depot (separat)</div>
+            <div id="walletEtf" class="text-lg font-bold tabular text-emerald-400 mt-1">0,00 €</div>
           </div>
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Trade Republic Karte</div>
+            <div class="text-[11px] text-slate-400">Trade Republic Cash</div>
             <div id="walletTr" class="text-lg font-bold tabular mt-1">200,00 €</div>
           </div>
         </section>
@@ -337,12 +370,7 @@
       costChart = new Chart(document.getElementById('costChart').getContext('2d'), {
         type: 'doughnut',
         data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }] },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
-          plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 12, font: { size: 12 } } } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 12, font: { size: 12 } } } } }
       });
     }
 
@@ -367,18 +395,83 @@
       if (etfChart) etfChart.destroy();
       etfChart = new Chart(document.getElementById('etfChart').getContext('2d'), {
         type: 'line',
-        data: {
-          labels,
-          datasets: [
-            { label: 'Depotwert (€)', data: values, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.3 },
-            { label: 'Eingezahlt (€)', data: invested, borderColor: '#94a3b8', borderDash: [5,5], tension: 0.2 }
-          ]
-        },
+        data: { labels, datasets: [{ label: 'Depotwert (€)', data: values, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.3 }, { label: 'Eingezahlt (€)', data: invested, borderColor: '#94a3b8', borderDash: [5,5], tension: 0.2 }] },
         options: { responsive: true, maintainAspectRatio: false }
       });
     }
     document.getElementById('retSlider').addEventListener('input', renderEtf);
     renderEtf();
+
+    let baseConfig = null;
+    let manualAccounts = JSON.parse(localStorage.getItem('luca_manual_accounts') || 'null');
+
+    function getActiveAccounts() {
+      const income = Number(baseConfig?.budget?.monthlyIncome ?? 2484.0);
+      const fixed = Number(baseConfig?.budget?.monthlyFixed ?? 1884.8);
+      const etfMonthly = Number(baseConfig?.balances?.etfMonthly ?? 300.0);
+      const defaultSavings = Math.max(0, income - fixed - etfMonthly);
+      return {
+        giro: manualAccounts?.giro !== undefined ? Number(manualAccounts.giro) : Number(baseConfig?.balances?.giro ?? 16.69),
+        savings: manualAccounts?.savings !== undefined ? Number(manualAccounts.savings) : defaultSavings,
+        tr: manualAccounts?.tr !== undefined ? Number(manualAccounts.tr) : Number(baseConfig?.balances?.trCardBudget ?? 200.0),
+        etf: manualAccounts?.etf !== undefined ? Number(manualAccounts.etf) : 0
+      };
+    }
+
+    function applyDashboardNumbers() {
+      const acc = getActiveAccounts();
+      const income = Number(baseConfig?.budget?.monthlyIncome ?? 2484.0);
+      const fixed = Number(baseConfig?.budget?.monthlyFixed ?? 1884.8);
+      const etfMonthly = Number(baseConfig?.balances?.etfMonthly ?? 300.0);
+      const surplus = income - fixed;
+      const available = acc.giro + acc.savings + acc.tr;
+      const forecast = available + income - fixed - etfMonthly;
+
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const nextLabel = `${monthNames[String(next.getMonth() + 1).padStart(2, '0')]} ${next.getFullYear()}`;
+
+      document.getElementById('kpiBalance').textContent = fmt(acc.giro);
+      document.getElementById('walletGiro').textContent = fmt(acc.giro);
+      document.getElementById('walletSavings').textContent = fmt(acc.savings);
+      document.getElementById('walletEtf').textContent = fmt(acc.etf);
+      document.getElementById('walletTr').textContent = fmt(acc.tr);
+      document.getElementById('trBudgetLabel').textContent = fmt(acc.tr);
+
+      document.getElementById('kpiAvailableTotal').textContent = fmt(available);
+      document.getElementById('kpiAvailableSub').textContent = `${fmt(acc.giro)} + ${fmt(acc.savings)} + ${fmt(acc.tr)}`;
+      document.getElementById('kpiSurplus').textContent = fmt(surplus);
+      document.getElementById('kpiSurplusSub').textContent = `${fmt(etfMonthly)} ETF · ${fmt(Math.max(0, surplus - etfMonthly))} Plan-Rücklage`;
+      document.getElementById('forecastTitle').textContent = `Prognose ${nextLabel}`;
+      document.getElementById('fcEndBalance').textContent = fmt(forecast);
+
+      document.getElementById('accGiro').value = acc.giro;
+      document.getElementById('accSavings').value = acc.savings;
+      document.getElementById('accTr').value = acc.tr;
+      document.getElementById('accEtf').value = acc.etf;
+    }
+
+    document.getElementById('toggleAccountsEditor')?.addEventListener('click', () => {
+      document.getElementById('accountsEditor')?.classList.toggle('hidden');
+    });
+
+    document.getElementById('saveAccountsBtn')?.addEventListener('click', () => {
+      manualAccounts = {
+        giro: parseFloat(document.getElementById('accGiro').value) || 0,
+        savings: parseFloat(document.getElementById('accSavings').value) || 0,
+        tr: parseFloat(document.getElementById('accTr').value) || 0,
+        etf: parseFloat(document.getElementById('accEtf').value) || 0
+      };
+      localStorage.setItem('luca_manual_accounts', JSON.stringify(manualAccounts));
+      applyDashboardNumbers();
+      document.getElementById('accountsEditor')?.classList.add('hidden');
+    });
+
+    document.getElementById('resetAccountsBtn')?.addEventListener('click', () => {
+      manualAccounts = null;
+      localStorage.removeItem('luca_manual_accounts');
+      applyDashboardNumbers();
+    });
 
     let parsedTx = JSON.parse(localStorage.getItem('luca_privat_app_tx') || '[]');
     const getMonthKey = d => { const m = String(d || '').match(/(\d{2})\.(\d{2})\.(\d{4})/); return m ? `${m[3]}-${m[2]}` : 'Unbekannt'; };
@@ -438,7 +531,8 @@
 
       let trTotal = 0;
       parsedTx.forEach(t => { if (t.cat === 'Trade Republic' && t.amount < 0) trTotal += Math.abs(t.amount); });
-      const pct = Math.min(100, Math.round((trTotal / 200) * 100));
+      const trBudget = getActiveAccounts().tr || 200;
+      const pct = Math.min(100, Math.round((trTotal / trBudget) * 100));
       document.getElementById('trSpent').textContent = fmt(trTotal);
       document.getElementById('trPct').textContent = pct + ' %';
       document.getElementById('trBar').style.width = pct + '%';
@@ -505,14 +599,18 @@
 
     document.getElementById('exportBtn').addEventListener('click', () => {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ konto: '30707559', transactions: parsedTx }, null, 2)], { type: 'application/json' }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ konto: '30707559', accounts: getActiveAccounts(), transactions: parsedTx }, null, 2)], { type: 'application/json' }));
       a.download = 'privat_30707559_backup.json';
       a.click();
     });
     document.getElementById('jsonImport').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { const d = JSON.parse(ev.target.result); if (Array.isArray(d.transactions)) { parsedTx = d.transactions; localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx)); renderTx(); } };
+      r.onload = ev => {
+        const d = JSON.parse(ev.target.result);
+        if (d.accounts) { manualAccounts = d.accounts; localStorage.setItem('luca_manual_accounts', JSON.stringify(manualAccounts)); applyDashboardNumbers(); }
+        if (Array.isArray(d.transactions)) { parsedTx = d.transactions; localStorage.setItem('luca_privat_app_tx', JSON.stringify(parsedTx)); renderTx(); }
+      };
       r.readAsText(f);
     });
 
@@ -550,39 +648,20 @@
     document.getElementById('resetDebtsBtn')?.addEventListener('click', () => { debtState = {}; localStorage.setItem('luca_debt_state', JSON.stringify(debtState)); syncDebtCheckboxes(); });
     renderCustomDebts(); syncDebtCheckboxes();
 
-    function applyConfig(cfg) {
-      const giro = Number(cfg?.balances?.giro ?? 16.69);
-      const trCash = Number(cfg?.balances?.trCardBudget ?? 200.0);
-      const etfMonthly = Number(cfg?.balances?.etfMonthly ?? 300.0);
-      const income = Number(cfg?.budget?.monthlyIncome ?? 2484.0);
-      const fixed = Number(cfg?.budget?.monthlyFixed ?? 1884.8);
-      const savings = Math.max(0, income - fixed - etfMonthly);
-      const available = giro + savings + trCash;
-      const forecast = available + income - fixed - etfMonthly;
-
-      const now = new Date();
-      const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      const nextLabel = `${monthNames[String(next.getMonth() + 1).padStart(2, '0')]} ${next.getFullYear()}`;
-
-      document.getElementById('kpiBalance').textContent = fmt(giro);
-      document.getElementById('walletGiro').textContent = fmt(giro);
-      document.getElementById('kpiAvailableTotal').textContent = fmt(available);
-      document.getElementById('kpiAvailableSub').textContent = `${fmt(giro)} + ${fmt(savings)} + ${fmt(trCash)}`;
-      document.getElementById('kpiSurplus').textContent = fmt(income - fixed);
-      document.getElementById('kpiSurplusSub').textContent = `${fmt(etfMonthly)} ETF · ${fmt(savings)} Rücklage`;
-      document.getElementById('forecastTitle').textContent = `Prognose ${nextLabel}`;
-      document.getElementById('fcEndBalance').textContent = fmt(forecast);
-      document.getElementById('walletSavings').textContent = (savings >= 0 ? '+' : '') + fmt(savings);
-      document.getElementById('walletEtf').textContent = fmt(etfMonthly);
-      document.getElementById('walletTr').textContent = fmt(trCash);
-    }
-
     (async () => {
       try {
         const res = await fetch('./config.json', { cache: 'no-store' });
-        applyConfig(res.ok ? await res.json() : null);
-      } catch (_) {
-        applyConfig(null);
+        if (res.ok) baseConfig = await res.json();
+      } catch (_) {}
+      applyDashboardNumbers();
+      if (Array.isArray(baseConfig?.budget?.defaultChart) && !parsedTx.length) {
+        renderCostChart(
+          baseConfig.budget.defaultChart.map(c => c.label),
+          baseConfig.budget.defaultChart.map(c => c.value),
+          baseConfig.budget.defaultChart.map(c => c.color),
+          'Basis-Budget (aus config.json)',
+          'Basis'
+        );
       }
       if (parsedTx.length) renderTx();
     })();
