@@ -63,13 +63,11 @@
     <!-- Desktop Sidebar -->
     <aside class="hidden md:flex w-60 shrink-0 bg-white dark:bg-[#0B0E12] border-r border-slate-200 dark:border-[#1B222A] flex-col justify-between p-4 sticky top-0 h-screen">
       <div class="space-y-6">
-        <div class="flex items-center justify-between px-2">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">L</div>
-            <div>
-              <div class="text-sm font-semibold leading-tight">Luca Life</div>
-              <div id="syncStatus" class="text-[10px] text-emerald-400">● Synchron</div>
-            </div>
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold">L</div>
+          <div>
+            <div class="text-sm font-semibold leading-tight">Luca Life</div>
+            <div id="syncStatus" class="text-[10px] text-emerald-400">● Synchron</div>
           </div>
         </div>
 
@@ -77,8 +75,8 @@
           <button data-tab="today" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">⚡ Heute & Fokus</button>
           <button data-tab="finance" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">💶 Finanzen (Privat)</button>
           <button data-tab="training" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🚴 Training</button>
-          <button data-tab="work" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🏪 Arbeit & Events</button>
-          <button data-tab="content" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🎬 Content</button>
+          <button data-tab="work" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🏪 Fahrrad XXL</button>
+          <button data-tab="content" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🎬 Content & BA</button>
           <button data-tab="study" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left">🎓 Studium (IU)</button>
         </nav>
       </div>
@@ -105,28 +103,22 @@
           <span class="md:hidden text-[11px] text-emerald-400" id="syncStatusMobile">● Cloud-Sync aktiv</span>
         </header>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Verfügbar (Privat)</div>
-            <div id="homeAvailable" class="text-xl font-bold tabular text-sky-400 mt-1">515,89 €</div>
+        <!-- Tagesmotto -->
+        <div class="bg-gradient-to-r from-emerald-500/12 via-sky-500/10 to-indigo-500/10 border border-emerald-500/25 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-emerald-400">Tagesmotto</div>
+            <p id="mottoText" class="text-sm sm:text-base font-medium leading-snug">Konstanz schlägt Motivation – ein sauberer Block nach dem anderen.</p>
           </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Prognose Folgemonat</div>
-            <div id="homeForecast" class="text-xl font-bold tabular text-emerald-400 mt-1">815,09 €</div>
-          </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Training diese Woche</div>
-            <div id="homeTraining" class="text-xl font-bold tabular mt-1">0 / 5</div>
-          </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
-            <div class="text-[11px] text-slate-400">Offene Fokus-Punkte</div>
-            <div id="homeTasksOpen" class="text-xl font-bold tabular mt-1">0</div>
-          </div>
+          <button id="nextMottoBtn" title="Nächstes Motto" class="shrink-0 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition">↻</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- To-Dos -->
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
-            <h2 class="text-base font-bold">Tages-Prioritäten</h2>
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">To-Dos & Prioritäten</h2>
+              <span id="homeTasksOpen" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-400 tabular">0 offen</span>
+            </div>
             <div class="flex gap-2">
               <input id="todayTaskInput" type="text" placeholder="Neue Priorität für heute..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
               <button data-add="todayTasks" data-input="todayTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">+</button>
@@ -134,6 +126,7 @@
             <div id="list-todayTasks" class="space-y-2 text-sm"></div>
           </div>
 
+          <!-- Meilensteine -->
           <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
             <h2 class="text-base font-bold">Nächste Meilensteine</h2>
             <div class="flex flex-col sm:flex-row gap-2">
@@ -143,6 +136,15 @@
             </div>
             <div id="list-events" class="space-y-2 text-sm"></div>
           </div>
+        </div>
+
+        <!-- Notizblock ganz unten -->
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Notizblock</h2>
+            <span id="noteStatus" class="text-[11px] text-slate-400">Automatisch synchronisiert</span>
+          </div>
+          <textarea id="quickNotes" rows="5" placeholder="Gedanken, Ideen, schnelle Einkaufsliste oder Dinge für später..." class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
         </div>
       </section>
 
@@ -154,7 +156,7 @@
             <p class="text-xs text-slate-500">Nur Konto 30707559 · ohne Gemeinschaftskonto</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="toggleAccountsEditor" class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-300 text-xs font-medium">Kontostände bearbeiten</button>
+            <button id="toggleAccountsEditor" class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-300 text-xs font-medium">Werte & Ziele bearbeiten</button>
             <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium cursor-pointer">
               CSV / PDF <input id="txFileInput" type="file" accept=".csv,.pdf" class="hidden" />
             </label>
@@ -163,7 +165,7 @@
 
         <div id="accountsEditor" class="hidden bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">Kontostände manuell pflegen (synchronisiert)</h2>
+            <h2 class="text-sm font-bold">Kontostände, Budget & Ziele</h2>
             <button id="saveAccountsBtn" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Speichern</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
@@ -172,10 +174,11 @@
             <label class="space-y-1"><span class="text-slate-400">Trade Republic Cash (€)</span><input id="accTr" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
             <label class="space-y-1"><span class="text-slate-400">ETF-Depotwert (€, separat)</span><input id="accEtf" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-[#1B222A]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs pt-2 border-t border-slate-200 dark:border-[#1B222A]">
             <label class="space-y-1"><span class="text-slate-400">Einkommen / Monat (€)</span><input id="budIncome" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
             <label class="space-y-1"><span class="text-slate-400">Fixkosten + TR / Monat (€)</span><input id="budFixed" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
             <label class="space-y-1"><span class="text-slate-400">ETF-Sparplan / Monat (€)</span><input id="budEtfM" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
+            <label class="space-y-1"><span class="text-slate-400">Ziel-Puffer Rücklagen (€)</span><input id="budBufferGoal" type="number" step="50" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A] tabular" /></label>
           </div>
         </div>
 
@@ -198,20 +201,42 @@
           </div>
         </div>
 
+        <!-- Auf-Kurs-Übersicht -->
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Bin ich auf Kurs?</h2>
+            <span id="finStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Auf Kurs</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex justify-between"><span class="text-slate-400">Notgroschen-Ziel</span><span id="trackBufferText" class="font-semibold tabular">0%</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackBufferBar" class="h-full bg-sky-500 transition-all" style="width:0%"></div></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between"><span class="text-slate-400">Überschussquote</span><span id="trackSurplusText" class="font-semibold tabular">0%</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackSurplusBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between"><span class="text-slate-400">Schulden & Steuer erledigt</span><span id="trackDebtText" class="font-semibold tabular">0 / 0</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden"><div id="trackDebtBar" class="h-full bg-indigo-500 transition-all" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-base font-bold">Ausgabenverteilung</h2>
-              <span id="chartBadge" class="text-[11px] text-emerald-400">Basis</span>
-            </div>
+            <h2 class="text-base font-bold mb-3">Privat-Kategorien</h2>
             <div class="h-[260px]"><canvas id="costChart"></canvas></div>
           </div>
-          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-3 text-sm">
-            <h2 class="text-base font-bold">Deine Konten</h2>
-            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Girokonto</span><span id="wGiro" class="font-semibold tabular">16,69 €</span></div>
-            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Sparkonto</span><span id="wSavings" class="font-semibold tabular text-indigo-400">299,20 €</span></div>
-            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Trade Republic Cash</span><span id="wTr" class="font-semibold tabular">200,00 €</span></div>
-            <div class="flex justify-between py-2"><span class="text-slate-400">ETF-Depot (separat)</span><span id="wEtf" class="font-semibold tabular text-emerald-400">0,00 €</span></div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-2 text-xs">
+            <h2 class="text-base font-bold mb-2">Fixkosten (Monat)</h2>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Dauerauftrag Gemeinschaft</span><span class="font-semibold tabular">800,00 €</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Auto (Rate/Kosten)</span><span class="font-semibold tabular">394,00 €</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Studium (IU)</span><span class="font-semibold tabular">344,00 €</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Versicherungen</span><span class="font-semibold tabular">125,37 €</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Mobilfunk (freenet)</span><span class="font-semibold tabular">16,44 €</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-[#1B222A]"><span class="text-slate-400">Abos & Cloud</span><span class="font-semibold tabular">4,99 €</span></div>
+            <div class="flex justify-between py-1.5"><span class="text-slate-400">TR-Karte (Alltag)</span><span class="font-semibold tabular text-sky-400">200,00 €</span></div>
           </div>
         </div>
 
@@ -227,10 +252,23 @@
 
       <!-- TAB 3: TRAINING -->
       <section id="tab-training" class="tab-panel hidden space-y-5">
-        <header>
-          <h1 class="text-2xl font-bold tracking-tight">Training & Gesundheit</h1>
-          <p class="text-xs text-slate-500">Wochenplan & aktuelle Kernwerte</p>
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Training & Gesundheit</h1>
+            <p class="text-xs text-slate-500">Wochenplan, Kernwerte & Ziel 2027</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/30 text-xs font-semibold text-sky-400 tabular" id="rarCountdown">Rad am Ring 2027</div>
         </header>
+
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400 font-medium">Wochenziel-Status</span>
+            <span id="trainingProgressText" class="font-semibold text-emerald-400 tabular">0 / 5 Einheiten (0%)</span>
+          </div>
+          <div class="h-3 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden">
+            <div id="trainingProgressBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+          </div>
+        </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <label class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4 space-y-1">
@@ -264,33 +302,50 @@
         </div>
       </section>
 
-      <!-- TAB 4: ARBEIT & EVENTS -->
+      <!-- TAB 4: ARBEIT & EVENTS (NUR FAHRRAD XXL) -->
       <section id="tab-work" class="tab-panel hidden space-y-5">
         <header>
-          <h1 class="text-2xl font-bold tracking-tight">Arbeit & Events</h1>
-          <p class="text-xs text-slate-500">Fahrrad XXL Fürth · Community Rides · uvex & GripGrab</p>
+          <h1 class="text-2xl font-bold tracking-tight">Fahrrad XXL Fürth</h1>
+          <p class="text-xs text-slate-500">Flächenleitung · Dynamics 365 · Community Rides & Events</p>
         </header>
         <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
           <div class="flex gap-2">
-            <input id="workTaskInput" type="text" placeholder="Neue Aufgabe / Event-Punkt..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <input id="workTaskInput" type="text" placeholder="Neue Aufgabe oder Store-Event..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
             <button data-add="work" data-input="workTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
           </div>
           <div id="list-work" class="space-y-2 text-sm"></div>
         </div>
       </section>
 
-      <!-- TAB 5: CONTENT -->
+      <!-- TAB 5: CONTENT & BRAND AMBASSADOR -->
       <section id="tab-content" class="tab-panel hidden space-y-5">
         <header>
-          <h1 class="text-2xl font-bold tracking-tight">Content</h1>
-          <p class="text-xs text-slate-500">Project 27 (YouTube) · Instagram Reels</p>
+          <h1 class="text-2xl font-bold tracking-tight">Content & Ambassador</h1>
+          <p class="text-xs text-slate-500">Project 27 · Reels · uvex & GripGrab</p>
         </header>
+
         <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
-          <div class="flex gap-2">
-            <input id="contentTaskInput" type="text" placeholder="Video-Idee, Schnitt oder Upload..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
-            <button data-add="content" data-input="contentTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
+          <h2 class="text-base font-bold">Content-Pipeline (YouTube / Reels)</h2>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="contentTitleInput" type="text" placeholder="Video- oder Reel-Idee..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <select id="contentStageInput" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]">
+              <option value="Idee">Idee</option>
+              <option value="Dreh">Dreh</option>
+              <option value="Schnitt">Schnitt</option>
+              <option value="Upload">Upload</option>
+            </select>
+            <button id="addContentBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
           </div>
-          <div id="list-content" class="space-y-2 text-sm"></div>
+          <div id="list-contentItems" class="space-y-2 text-sm"></div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+          <h2 class="text-base font-bold">Brand Ambassador (uvex & GripGrab)</h2>
+          <div class="flex gap-2">
+            <input id="baTaskInput" type="text" placeholder="z. B. Produktpost, Kooperation, Briefing..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
+            <button data-add="ambassador" data-input="baTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-semibold">+</button>
+          </div>
+          <div id="list-ambassador" class="space-y-2 text-sm"></div>
         </div>
       </section>
 
@@ -298,15 +353,37 @@
       <section id="tab-study" class="tab-panel hidden space-y-5">
         <header>
           <h1 class="text-2xl font-bold tracking-tight">Studium (IU)</h1>
-          <p class="text-xs text-slate-500">Sportmanagement · Module, Fristen & Lernblöcke</p>
+          <p class="text-xs text-slate-500">Sportmanagement · Module, ECTS & Notenschnitt</p>
         </header>
-        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-4">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white dark:bg-[#0D1116] border border-emerald-500/35 rounded-2xl p-4">
+            <div class="text-[11px] text-emerald-400 font-semibold">Erreichte ECTS</div>
+            <div id="iuEctsDone" class="text-xl font-bold tabular mt-1">20 / 180 ECTS</div>
+            <div class="h-2 rounded-full bg-slate-200 dark:bg-[#1A222C] overflow-hidden mt-2">
+              <div id="iuEctsBar" class="h-full bg-emerald-500 transition-all" style="width:11%"></div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-sky-500/35 rounded-2xl p-4">
+            <div class="text-[11px] text-sky-400 font-semibold">Notenschnitt (gewichtet)</div>
+            <div id="iuGpa" class="text-xl font-bold tabular mt-1">–</div>
+          </div>
+          <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4">
+            <div class="text-[11px] text-slate-400">Bestandene Module</div>
+            <div id="iuModulesDone" class="text-xl font-bold tabular mt-1">4 / 31</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-5 space-y-3">
+          <h2 class="text-base font-bold">Lernblöcke & aktuelle Fristen</h2>
           <div class="flex gap-2">
             <input id="studyTaskInput" type="text" placeholder="Modul, Klausur oder Lernblock..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#141921] border border-slate-200 dark:border-[#242E3A]" />
             <button data-add="study" data-input="studyTaskInput" class="add-item-btn px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+</button>
           </div>
           <div id="list-study" class="space-y-2 text-sm"></div>
         </div>
+
+        <div id="iuModulesContainer" class="space-y-3"></div>
       </section>
     </main>
 
@@ -316,7 +393,7 @@
         <button data-tab="today" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">⚡</span>Heute</button>
         <button data-tab="finance" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">💶</span>Geld</button>
         <button data-tab="training" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🚴</span>Sport</button>
-        <button data-tab="work" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🏪</span>Job</button>
+        <button data-tab="work" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🏪</span>XXL</button>
         <button data-tab="content" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🎬</span>Video</button>
         <button data-tab="study" class="mob-btn py-2.5 flex flex-col items-center gap-0.5"><span class="text-base">🎓</span>Uni</button>
       </div>
@@ -346,9 +423,60 @@
     const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
     const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 
+    const mottos = [
+      'Konstanz schlägt Motivation – ein sauberer Block nach dem anderen.',
+      'Erst das Wichtigste, dann der Rest.',
+      'Kein Lärm, kein Drama: machen, was dran ist.',
+      'Auf der Straße wie im Kopf: Tempo halten, Linie nicht verlieren.',
+      'Kleine Schritte jeden Tag bauen Ergebnisse, die bleiben.'
+    ];
+
+    const defaultModules = [
+      // 1. Semester
+      { id: 'm1_1', sem: 1, name: 'Einführung in das Sportmanagement', ects: 5, done: true, grade: '' },
+      { id: 'm1_2', sem: 1, name: 'Ökonomie und Sport', ects: 5, done: true, grade: '' },
+      { id: 'm1_3', sem: 1, name: 'Betriebswirtschaftslehre', ects: 5, done: false, grade: '' },
+      { id: 'm1_4', sem: 1, name: 'Investition und Finanzierung', ects: 5, done: false, grade: '' },
+      { id: 'm1_5', sem: 1, name: 'Projekt: Sportmärkte', ects: 5, done: false, grade: '' },
+      { id: 'm1_6', sem: 1, name: 'Einführung in das wissenschaftliche Arbeiten', ects: 5, done: false, grade: '' },
+      // 2. Semester
+      { id: 'm2_1', sem: 2, name: 'Marketing', ects: 5, done: true, grade: '' },
+      { id: 'm2_2', sem: 2, name: 'Kollaboratives Arbeiten', ects: 5, done: false, grade: '' },
+      { id: 'm2_3', sem: 2, name: 'Eventmanagement I', ects: 5, done: false, grade: '' },
+      { id: 'm2_4', sem: 2, name: 'Sportevents', ects: 5, done: true, grade: '' },
+      { id: 'm2_5', sem: 2, name: 'Projekt: Nachhaltigkeit aus Konsumentenperspektive', ects: 5, done: false, grade: '' },
+      { id: 'm2_6', sem: 2, name: 'Digital Skills', ects: 5, done: false, grade: '' },
+      // 3. Semester
+      { id: 'm3_1', sem: 3, name: 'Digitales Sportmarketing', ects: 5, done: false, grade: '' },
+      { id: 'm3_2', sem: 3, name: 'Sportpsychologie', ects: 5, done: false, grade: '' },
+      { id: 'm3_3', sem: 3, name: 'Interkulturelle und ethische Handlungskompetenzen', ects: 5, done: false, grade: '' },
+      { id: 'm3_4', sem: 3, name: 'Sportrecht', ects: 5, done: false, grade: '' },
+      { id: 'm3_5', sem: 3, name: 'Projekt: Social Media Kampagne', ects: 5, done: false, grade: '' },
+      { id: 'm3_6', sem: 3, name: 'Personalwesen', ects: 5, done: false, grade: '' },
+      // 4. Semester
+      { id: 'm4_1', sem: 4, name: 'Sportfinanzierung und -Lizenzierung', ects: 5, done: false, grade: '' },
+      { id: 'm4_2', sem: 4, name: 'Kosten- und Leistungsrechnung', ects: 5, done: false, grade: '' },
+      { id: 'm4_3', sem: 4, name: 'Projekt: Sport und Digitalisierung', ects: 5, done: false, grade: '' },
+      { id: 'm4_4', sem: 4, name: 'Leadership 4.0', ects: 5, done: false, grade: '' },
+      { id: 'm4_5', sem: 4, name: 'Digitale Business-Modelle', ects: 5, done: false, grade: '' },
+      { id: 'm4_6', sem: 4, name: 'Wahlpflicht Buchhaltung (DE/AT)', ects: 5, done: false, grade: '' },
+      // 5. Semester
+      { id: 'm5_1', sem: 5, name: 'Interkulturelles Management', ects: 5, done: false, grade: '' },
+      { id: 'm5_2', sem: 5, name: 'Seminar: Aktuelle Themen im Sportmanagement', ects: 5, done: false, grade: '' },
+      { id: 'm5_3', sem: 5, name: 'Projekt: Agiles Projektmanagement', ects: 5, done: false, grade: '' },
+      { id: 'm5_4', sem: 5, name: 'Organisation von Sportvereinen und Verbänden', ects: 5, done: false, grade: '' },
+      { id: 'm5_5', sem: 5, name: 'Wahlpflichtmodul A (z. B. Sport Media)', ects: 10, done: false, grade: '' },
+      { id: 'm5_6', sem: 5, name: 'Wahlpflichtmodul B (z. B. E-Sport)', ects: 10, done: false, grade: '' },
+      // 6. Semester
+      { id: 'm6_1', sem: 6, name: 'Wahlpflichtmodul C', ects: 10, done: false, grade: '' },
+      { id: 'm6_2', sem: 6, name: 'Bachelorarbeit', ects: 10, done: false, grade: '' }
+    ];
+
     const defaultState = {
+      mottoIndex: 0,
+      quickNotes: '',
       accounts: { giro: 16.69, savings: 299.20, tr: 200.00, etf: 0 },
-      budget: { income: 2484.00, fixed: 1884.80, etfMonthly: 300.00 },
+      budget: { income: 2484.00, fixed: 1884.80, etfMonthly: 300.00, bufferGoal: 2000.00 },
       metrics: { weight: '', hr: '', vo2: '', ftp: '' },
       todayTasks: [{ id: 't1', text: '3 Tages-Prioritäten festlegen', done: false }],
       events: [{ id: 'e1', title: 'Fahrrad XXL Indoor-Lauf 2027', date: '2027-02-07' }],
@@ -367,21 +495,31 @@
       ],
       work: [
         { id: 'w1', text: 'Flächenplanung & Dynamics 365 prüfen', done: false },
-        { id: 'w2', text: 'Community Ride / Event-Kalender 2027 abstimmen', done: false }
+        { id: 'w2', text: 'Event-Kalender 2027 abstimmen', done: false }
       ],
-      content: [
-        { id: 'c1', text: 'Project 27: Nächstes Thema festlegen', done: false },
-        { id: 'c2', text: 'Instagram Reel schneiden & planen', done: false }
+      contentItems: [
+        { id: 'ci1', title: 'Project 27: Nächstes Thema planen', stage: 'Idee' },
+        { id: 'ci2', title: 'Instagram Reel schneiden', stage: 'Schnitt' }
       ],
-      study: [{ id: 's1', text: 'Aktuelles Modul an der IU weiterbearbeiten', done: false }]
+      ambassador: [
+        { id: 'ba1', text: 'uvex: Nächsten Post / Story abstimmen', done: false },
+        { id: 'ba2', text: 'GripGrab: Gear-Content planen', done: false }
+      ],
+      study: [{ id: 's1', text: 'Aktuelles Modul weiterbearbeiten', done: false }],
+      modules: defaultModules
     };
 
     let state = structuredClone(defaultState);
     let userDocRef = null;
     let unsubscribe = null;
     let costChart = null;
+    let noteTimer = null;
 
     document.getElementById('todayDate').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+    const rarTarget = new Date('2027-07-17T00:00:00');
+    const rarDays = Math.ceil((rarTarget - new Date().setHours(0,0,0,0)) / 86400000);
+    document.getElementById('rarCountdown').textContent = rarDays >= 0 ? `Rad am Ring 2027 · in ${rarDays} T.` : 'Rad am Ring 2027';
 
     document.getElementById('themeBtn')?.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
@@ -476,49 +614,166 @@
       }));
     }
 
+    function renderContentPipeline() {
+      const box = document.getElementById('list-contentItems');
+      if (!box) return;
+      const stages = ['Idee', 'Dreh', 'Schnitt', 'Upload'];
+      const items = state.contentItems || [];
+      box.innerHTML = items.map((c, idx) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733]">
+          <span class="font-medium flex-1">${c.title}</span>
+          <select data-stage="${idx}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1A222C] border border-slate-200 dark:border-[#2A3442] text-xs font-medium text-emerald-400">
+            ${stages.map(s => `<option value="${s}" ${c.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <button type="button" class="text-xs text-slate-400 hover:text-rose-400" data-delci="${idx}">✕</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-stage]').forEach(sel => sel.addEventListener('change', () => {
+        state.contentItems[Number(sel.dataset.stage)].stage = sel.value;
+        saveState();
+      }));
+      box.querySelectorAll('[data-delci]').forEach(btn => btn.addEventListener('click', () => {
+        state.contentItems.splice(Number(btn.dataset.delci), 1);
+        renderContentPipeline();
+        saveState();
+      }));
+    }
+
+    function renderModules() {
+      const container = document.getElementById('iuModulesContainer');
+      if (!container) return;
+      const mods = state.modules || defaultModules;
+      const doneMods = mods.filter(m => m.done);
+      const ectsDone = doneMods.reduce((s, m) => s + (Number(m.ects) || 0), 0);
+      const ectsTotal = 180;
+      const pct = Math.min(100, Math.round((ectsDone / ectsTotal) * 100));
+
+      const graded = doneMods.filter(m => parseFloat(String(m.grade).replace(',', '.')) > 0);
+      let gpaText = '–';
+      if (graded.length > 0) {
+        const wSum = graded.reduce((s, m) => s + parseFloat(String(m.grade).replace(',', '.')) * (Number(m.ects) || 5), 0);
+        const eSum = graded.reduce((s, m) => s + (Number(m.ects) || 5), 0);
+        gpaText = (wSum / eSum).toFixed(2).replace('.', ',');
+      }
+
+      document.getElementById('iuEctsDone').textContent = `${ectsDone} / ${ectsTotal} ECTS`;
+      document.getElementById('iuEctsBar').style.width = `${pct}%`;
+      document.getElementById('iuGpa').textContent = gpaText;
+      document.getElementById('iuModulesDone').textContent = `${doneMods.length} / ${mods.length}`;
+
+      let html = '';
+      for (let sem = 1; sem <= 6; sem++) {
+        const semMods = mods.filter(m => m.sem === sem);
+        const semDone = semMods.filter(m => m.done).length;
+        html += `
+          <details class="bg-white dark:bg-[#0D1116] border border-slate-200 dark:border-[#1B222A] rounded-2xl p-4" ${sem <= 2 ? 'open' : ''}>
+            <summary class="flex items-center justify-between cursor-pointer text-sm font-bold list-none">
+              <span>${sem}. Semester</span>
+              <span class="text-xs font-medium text-emerald-400 tabular">${semDone} / ${semMods.length} erledigt</span>
+            </summary>
+            <div class="space-y-2 mt-3">
+              ${semMods.map(m => {
+                const idx = mods.findIndex(x => x.id === m.id);
+                return `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#12171E] border border-slate-200 dark:border-[#1F2733] text-xs">
+                    <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                      <input type="checkbox" ${m.done ? 'checked' : ''} data-moddone="${idx}" class="w-4 h-4 accent-emerald-500" />
+                      <span class="${m.done ? 'line-through text-slate-400' : 'font-medium'}">${m.name}</span>
+                      <span class="text-[10px] text-slate-500 tabular">(${m.ects} ECTS)</span>
+                    </label>
+                    <input type="text" placeholder="Note" value="${m.grade || ''}" data-modgrade="${idx}" class="w-16 px-2 py-1 rounded-lg bg-white dark:bg-[#1A222C] border border-slate-200 dark:border-[#2A3442] text-center tabular" />
+                  </div>`;
+              }).join('')}
+            </div>
+          </details>`;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-moddone]').forEach(cb => cb.addEventListener('change', () => {
+        state.modules[Number(cb.dataset.moddone)].done = cb.checked;
+        renderModules();
+        saveState();
+      }));
+      container.querySelectorAll('[data-modgrade]').forEach(inp => inp.addEventListener('change', () => {
+        state.modules[Number(inp.dataset.modgrade)].grade = inp.value.trim();
+        renderModules();
+        saveState();
+      }));
+    }
+
     function renderCostChart() {
       const canvas = document.getElementById('costChart');
       if (!canvas) return;
       if (costChart) costChart.destroy();
-      const b = state.budget || defaultState.budget;
-      const housing = 800;
-      const otherFixed = Math.max(0, (b.fixed || 0) - housing);
       costChart = new Chart(canvas.getContext('2d'), {
         type: 'doughnut',
         data: {
-          labels: ['Wohnen-Anteil', 'Restliche Fixkosten & TR', 'ETF-Sparplan'],
-          datasets: [{ data: [housing, otherFixed, b.etfMonthly || 0], backgroundColor: ['#10b981', '#6366f1', '#0ea5e9'], borderWidth: 0 }]
+          labels: ['Gemeinschaftskonto', 'Auto', 'Studium (IU)', 'Versicherungen', 'Mobilfunk & Abos', 'TR-Alltag'],
+          datasets: [{
+            data: [800, 394, 344, 125.37, 21.43, 200],
+            backgroundColor: ['#10b981', '#6366f1', '#0ea5e9', '#f59e0b', '#ec4899', '#14b8a6'],
+            borderWidth: 0
+          }]
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right' } } }
       });
     }
 
     function renderAll() {
-      ['todayTasks', 'debts', 'training', 'work', 'content', 'study'].forEach(renderChecklist);
+      document.getElementById('mottoText').textContent = mottos[(state.mottoIndex || 0) % mottos.length];
+      const qn = document.getElementById('quickNotes');
+      if (qn && document.activeElement !== qn) qn.value = state.quickNotes || '';
+
+      ['todayTasks', 'debts', 'training', 'work', 'ambassador', 'study'].forEach(renderChecklist);
       renderEvents();
+      renderContentPipeline();
+      renderModules();
+
+      const openTasks = (state.todayTasks || []).filter(x => !x.done).length;
+      document.getElementById('homeTasksOpen').textContent = `${openTasks} offen`;
 
       const acc = state.accounts || defaultState.accounts;
       const bud = state.budget || defaultState.budget;
       const available = (Number(acc.giro) || 0) + (Number(acc.savings) || 0) + (Number(acc.tr) || 0);
       const surplus = (Number(bud.income) || 0) - (Number(bud.fixed) || 0);
       const forecast = available + surplus - (Number(bud.etfMonthly) || 0);
+      const bufferGoal = Number(bud.bufferGoal) || 2000;
 
       const next = new Date();
       next.setMonth(next.getMonth() + 1);
-      const nextLabel = `Prognose ${monthNames[next.getMonth()]} ${next.getFullYear()}`;
-
-      document.getElementById('homeAvailable').textContent = fmt(available);
-      document.getElementById('homeForecast').textContent = fmt(forecast);
+      document.getElementById('forecastLabel').textContent = `Prognose ${monthNames[next.getMonth()]} ${next.getFullYear()}`;
       document.getElementById('kpiGiro').textContent = fmt(acc.giro);
       document.getElementById('kpiAvailable').textContent = fmt(available);
       document.getElementById('kpiSurplus').textContent = fmt(surplus);
-      document.getElementById('forecastLabel').textContent = nextLabel;
       document.getElementById('kpiForecast').textContent = fmt(forecast);
-      document.getElementById('wGiro').textContent = fmt(acc.giro);
-      document.getElementById('wSavings').textContent = fmt(acc.savings);
-      document.getElementById('wTr').textContent = fmt(acc.tr);
-      document.getElementById('wEtf').textContent = fmt(acc.etf);
 
+      // Auf-Kurs Finanzen
+      const bufPct = Math.min(100, Math.round((available / bufferGoal) * 100));
+      const surPct = bud.income > 0 ? Math.max(0, Math.min(100, Math.round((surplus / bud.income) * 100))) : 0;
+      const debtDone = (state.debts || []).filter(x => x.done).length;
+      const debtTotal = (state.debts || []).length;
+      const debtPct = debtTotal > 0 ? Math.round((debtDone / debtTotal) * 100) : 0;
+
+      document.getElementById('trackBufferText').textContent = `${bufPct}% (${fmt(available)} / ${fmt(bufferGoal)})`;
+      document.getElementById('trackBufferBar').style.width = `${bufPct}%`;
+      document.getElementById('trackSurplusText').textContent = `${surPct}%`;
+      document.getElementById('trackSurplusBar').style.width = `${surPct}%`;
+      document.getElementById('trackDebtText').textContent = `${debtDone} / ${debtTotal}`;
+      document.getElementById('trackDebtBar').style.width = `${debtPct}%`;
+
+      const badge = document.getElementById('finStatusBadge');
+      if (surplus > 0 && bufPct >= 25) { badge.textContent = 'Auf Kurs'; badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400'; }
+      else if (surplus > 0) { badge.textContent = 'Aufbau läuft'; badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400'; }
+      else { badge.textContent = 'Nachsteuern'; badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400'; }
+
+      // Training Fortschritt
+      const trDone = (state.training || []).filter(x => x.done).length;
+      const trTotal = (state.training || []).length;
+      const trPct = trTotal > 0 ? Math.round((trDone / trTotal) * 100) : 0;
+      document.getElementById('trainingProgressText').textContent = `${trDone} / ${trTotal} Einheiten (${trPct}%)`;
+      document.getElementById('trainingProgressBar').style.width = `${trPct}%`;
+
+      // Form inputs
       document.getElementById('accGiro').value = acc.giro ?? 0;
       document.getElementById('accSavings').value = acc.savings ?? 0;
       document.getElementById('accTr').value = acc.tr ?? 0;
@@ -526,6 +781,7 @@
       document.getElementById('budIncome').value = bud.income ?? 2484;
       document.getElementById('budFixed').value = bud.fixed ?? 1884.8;
       document.getElementById('budEtfM').value = bud.etfMonthly ?? 300;
+      document.getElementById('budBufferGoal').value = bud.bufferGoal ?? 2000;
 
       const m = state.metrics || {};
       document.getElementById('mWeight').value = m.weight ?? '';
@@ -533,14 +789,24 @@
       document.getElementById('mVo2').value = m.vo2 ?? '';
       document.getElementById('mFtp').value = m.ftp ?? '';
 
-      const trDone = (state.training || []).filter(x => x.done).length;
-      const trTotal = (state.training || []).length;
-      document.getElementById('homeTraining').textContent = `${trDone} / ${trTotal}`;
-      const openTasks = (state.todayTasks || []).filter(x => !x.done).length;
-      document.getElementById('homeTasksOpen').textContent = String(openTasks);
-
       renderCostChart();
     }
+
+    document.getElementById('nextMottoBtn')?.addEventListener('click', () => {
+      state.mottoIndex = ((state.mottoIndex || 0) + 1) % mottos.length;
+      renderAll();
+      saveState();
+    });
+
+    document.getElementById('quickNotes')?.addEventListener('input', e => {
+      state.quickNotes = e.target.value;
+      document.getElementById('noteStatus').textContent = 'Tippt...';
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        saveState();
+        document.getElementById('noteStatus').textContent = 'Gespeichert';
+      }, 600);
+    });
 
     document.querySelectorAll('.add-item-btn').forEach(btn => btn.addEventListener('click', () => {
       const key = btn.dataset.add;
@@ -553,6 +819,17 @@
       renderAll();
       saveState();
     }));
+
+    document.getElementById('addContentBtn')?.addEventListener('click', () => {
+      const title = document.getElementById('contentTitleInput').value.trim();
+      const stage = document.getElementById('contentStageInput').value;
+      if (!title) return;
+      state.contentItems = state.contentItems || [];
+      state.contentItems.unshift({ id: Date.now().toString(), title, stage });
+      document.getElementById('contentTitleInput').value = '';
+      renderContentPipeline();
+      saveState();
+    });
 
     document.getElementById('addEventBtn')?.addEventListener('click', () => {
       const title = document.getElementById('eventTitleInput').value.trim();
@@ -579,7 +856,8 @@
       state.budget = {
         income: parseFloat(document.getElementById('budIncome').value) || 0,
         fixed: parseFloat(document.getElementById('budFixed').value) || 0,
-        etfMonthly: parseFloat(document.getElementById('budEtfM').value) || 0
+        etfMonthly: parseFloat(document.getElementById('budEtfM').value) || 0,
+        bufferGoal: parseFloat(document.getElementById('budBufferGoal').value) || 2000
       };
       document.getElementById('accountsEditor').classList.add('hidden');
       renderAll();
@@ -644,7 +922,14 @@
       userDocRef = doc(db, 'users', user.uid, 'dashboard', 'state');
       unsubscribe = onSnapshot(userDocRef, snap => {
         if (snap.exists()) {
-          state = { ...structuredClone(defaultState), ...snap.data() };
+          const data = snap.data();
+          state = {
+            ...structuredClone(defaultState),
+            ...data,
+            modules: (data.modules && data.modules.length > 0) ? data.modules : defaultModules,
+            contentItems: data.contentItems || defaultState.contentItems,
+            ambassador: data.ambassador || defaultState.ambassador
+          };
         } else {
           setDoc(userDocRef, state);
         }
